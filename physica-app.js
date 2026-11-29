@@ -268,6 +268,8 @@ function buildLabSwitcher() {
     + '<a role="menuitem" href="https://geoproof.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(31,111,178,.16);color:#1668c4">△</span> GeoProof</a>'
     + '<a role="menuitem" class="pxa-sw-cur" aria-current="page" href="https://physica.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(108,70,214,.16);color:#6c46d6">⚛</span> Physica <span class="pxa-sw-tick">✓</span></a>'
     + '<a role="menuitem" href="https://calculo.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(14,156,116,.16);color:#0e9c74">∫</span> Calculo</a>'
+    + '<a role="menuitem" href="https://uil.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(247,198,0,.28);color:#8a6500">✎</span> UIL Practice</a>'
+    + '<a role="menuitem" href="https://knovay.com/games/"><span class="pxa-sw-ic" style="background:rgba(233,138,138,.22);color:#a63d3d">⚄</span> Math Games</a>'
     + '</div>');
   const btn = wrap.querySelector('.pxa-sw-btn');
   btn.addEventListener('click', function (e) { e.stopPropagation(); const o = wrap.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
