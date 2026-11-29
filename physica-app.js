@@ -449,7 +449,8 @@ function renderModal() {
     + '<div class="pxa-msg" id="pxa-msg"></div>'
     + '<div class="pxa-foot">' + (signup
         ? 'Already have an account? <button class="pxa-link" id="pxa-toggle">Sign in</button>'
-        : 'New to Physica? <button class="pxa-link" id="pxa-toggle">Create an account</button>') + '</div>';
+        : 'New to Physica? <button class="pxa-link" id="pxa-toggle">Create an account</button>')
+    + '<br><a href="https://knovay.com/privacy.html" target="_blank" rel="noopener">How we handle your account</a></div>';
 
   modal.querySelector('#pxa-x').addEventListener('click', closeModal);
   modal.querySelector('#pxa-toggle').addEventListener('click', function () { mode = signup ? 'signin' : 'signup'; renderModal(); });
