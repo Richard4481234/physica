@@ -270,6 +270,7 @@ function buildLabSwitcher() {
     + '<a role="menuitem" href="https://calculo.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(14,156,116,.16);color:#0e9c74">∫</span> Calculo</a>'
     + '<a role="menuitem" href="https://uil.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(247,198,0,.28);color:#8a6500">✎</span> UIL Practice</a>'
     + '<a role="menuitem" href="https://knovay.com/games/"><span class="pxa-sw-ic" style="background:rgba(233,138,138,.22);color:#a63d3d">⚄</span> Math Games</a>'
+    + '<a role="menuitem" href="https://knovay.com/settings/"><span class="pxa-sw-ic" style="background:rgba(74,85,101,.14);color:#4a5565">⚙︎</span> Settings</a>'
     + '</div>');
   const btn = wrap.querySelector('.pxa-sw-btn');
   btn.addEventListener('click', function (e) { e.stopPropagation(); const o = wrap.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
