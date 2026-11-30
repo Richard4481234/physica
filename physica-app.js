@@ -270,7 +270,7 @@ function buildLabSwitcher() {
     + '<a role="menuitem" href="https://calculo.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(14,156,116,.16);color:#0e9c74">∫</span> Calculo</a>'
     + '<a role="menuitem" href="https://uil.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(247,198,0,.28);color:#8a6500">✎</span> UIL Practice</a>'
     + '<a role="menuitem" href="https://knovay.com/games/"><span class="pxa-sw-ic" style="background:rgba(233,138,138,.22);color:#a63d3d">⚄</span> Math Games</a>'
-    + '<a role="menuitem" href="https://knovay.com/settings/"><span class="pxa-sw-ic" style="background:rgba(74,85,101,.14);color:#4a5565">⚙︎</span> Settings</a>'
+    + '<a role="menuitem" href="https://knovay.com/settings/"><span class="pxa-sw-ic" style="background:rgba(74,85,101,.14);color:#4a5565"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg></span> Settings</a>'
     + '</div>');
   const btn = wrap.querySelector('.pxa-sw-btn');
   btn.addEventListener('click', function (e) { e.stopPropagation(); const o = wrap.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
