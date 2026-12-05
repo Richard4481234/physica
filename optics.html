@@ -5,8 +5,8 @@
 <script>/*kv-dark*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],h=document.documentElement,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t==="light"||t==="dark")h.setAttribute("data-theme",t);function f(){if(t==="dark"||(t!=="light"&&q&&q.matches))h.setAttribute("data-dark","");else h.removeAttribute("data-dark");}f();if(q&&q.addEventListener)q.addEventListener("change",f);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="How light reflects, bends, focuses and interferes — from Snell&#x27;s law and lenses to the bright and dark fringes of interference and the colours of the…">
-  <meta name="theme-color" content="#0b0e1a">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMGUxYSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjYzRmZiIgc3Ryb2tlLXdpZHRoPSIxLjciPjxlbGxpcHNlIGN4PSIxNiIgY3k9IjE2IiByeD0iMTEiIHJ5PSI0LjYiLz48ZWxsaXBzZSBjeD0iMTYiIGN5PSIxNiIgcng9IjExIiByeT0iNC42IiB0cmFuc2Zvcm09InJvdGF0ZSg2MCAxNiAxNikiLz48ZWxsaXBzZSBjeD0iMTYiIGN5PSIxNiIgcng9IjExIiByeT0iNC42IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMTYgMTYpIi8+PC9nPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjIuNiIgZmlsbD0iI2I4OWJmZiIvPjwvc3ZnPg==">
+  <meta name="theme-color" content="#3B2380">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM2QzQ2RDYiLz48cGF0aCBkPSJNMTQgMTMgSDUwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzIgMTMgTDQzIDQyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTkgNDAgQTMwIDMwIDAgMCAwIDQ1IDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtZGFzaGFycmF5PSIzIDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjgiLz48Y2lyY2xlIGN4PSI0MyIgY3k9IjQzIiByPSI3LjUiIGZpbGw9IiNGMkI2MzIiIHN0cm9rZT0iIzZDNDZENiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Physica">
   <meta property="og:title" content="Optical · Physica">
@@ -20,113 +20,257 @@
 <title>Optical · Physica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Knovay lab family: navy-and-gold Knovay chrome, Source Sans 3, and the lab's own color for its pictures and accents. */
   :root{
-    --bg-0:#080f1c; --bg-1:#0e1a30;
-    --glass:rgba(24,38,62,0.55); --glass-line:rgba(140,180,220,0.16);
-    --ink:#eef4fb; --muted:#9ab2cc; --faint:#6b86a0;
-    --accent:#7cc4ff; --gold:#ffd27a;
-    --r:20px;
+    --navy-900:#0B1F3A; --navy-800:#12305A; --gold:#F2B632; --gold-dark:#DFA11B;
+    --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F3F5F8; --text:#1C2430; --text-2:#4A5565; --text-3:#646E7D; --line:#D9DEE5; --link:#1F5FAE;
+    --lab:#6C46D6; --lab-text:#5634B8; --lab-deep:#3B2380; --lab-tint:#F1ECFC;
+    --ill-bg:#F1ECFC; --ill-grid:rgba(18,48,90,.08); --ill-axis:#9AA6B6; --ill-ink:#1C2430; --ill-main:#6C46D6; --ill-fill:#6C46D62E; --ill-acc:#E0A21C;
+    --font:"Source Sans 3","Source Sans Pro","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html[data-dark]{
+    --bg:#0E1621; --surface:#152130; --sunk:#111B27; --text:#E6EBF2; --text-2:#B9C3D0; --text-3:#97A3B3; --line:#2A3748; --link:#8DB8F2;
+    --lab-text:#B9A2FF; --lab-tint:#221A3D; --ill-bg:#221A3D; --ill-grid:rgba(255,255,255,.06); --ill-axis:#5F6E82; --ill-ink:#DCE3EC; --ill-main:#B9A2FF; --ill-fill:#B9A2FF33;
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0; color:var(--ink); font-family:'Inter',system-ui,sans-serif;
-    background:
-      radial-gradient(1200px 700px at 80% -10%, rgba(124,196,255,0.15), transparent 60%),
-      radial-gradient(900px 600px at -10% 110%, rgba(184,155,255,0.08), transparent 55%),
-      linear-gradient(160deg,var(--bg-0),var(--bg-1));
-    background-attachment:fixed; min-height:100vh;}
-  a{text-decoration:none; color:inherit}
-  .nav{max-width:1140px; margin:0 auto; padding:24px 28px; display:flex; align-items:center; gap:14px;}
-  .brand{display:flex; align-items:center; gap:11px; font-weight:600; font-size:17px}
-  .brand .mark{width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
-    background:linear-gradient(135deg,#8fd0ff,#7cc4ff); box-shadow:0 6px 18px -6px rgba(124,196,255,.8); color:#08111e; font-weight:700}
-  .nav .links{margin-left:auto; display:flex; gap:26px; font-size:14px; color:var(--muted)}
-  .nav .links a:hover{color:var(--ink)}
-  .hero{max-width:1140px; margin:0 auto; padding:40px 28px 26px; text-align:center}
-  .hero .kicker{font-size:12px; letter-spacing:.34em; text-transform:uppercase; color:var(--accent); font-weight:600;}
-  .hero h1{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(36px,6vw,58px); line-height:1.04; letter-spacing:-.02em; margin:14px 0 0;}
-  .hero h1 em{font-style:italic; color:var(--accent)}
-  .hero p{max-width:600px; margin:20px auto 0; color:var(--muted); font-size:16.5px; line-height:1.6;}
-  .sec{max-width:1140px; margin:0 auto; padding:30px 28px 60px}
-  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:22px}
-  .sec-head h2{font-family:'Fraunces',serif; font-weight:500; font-size:23px; margin:0}
-  .sec-head span{color:var(--faint); font-size:13px; font-family:'JetBrains Mono',monospace}
-  .sec-head .rule{flex:1; height:1px; background:var(--glass-line)}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:20px}
-  .card{position:relative; display:flex; flex-direction:column; overflow:hidden; opacity:.66;
-    background:var(--glass); border:1px solid var(--glass-line); border-radius:var(--r);
-    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    box-shadow:0 18px 50px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.04);
-    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;}
-  .card.live{opacity:1; cursor:pointer}
-  .card.live:hover{transform:translateY(-4px); border-color:rgba(124,196,255,.5);
-    box-shadow:0 28px 60px -28px rgba(0,0,0,.9), 0 0 30px -10px rgba(124,196,255,.45);}
-  .badge.live{color:#06203a; background:linear-gradient(135deg,#bfe3ff,#7cc4ff)}
-  .card .go{display:inline-block; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--accent)}
-  .card .art{height:130px; position:relative; border-bottom:1px solid var(--glass-line); overflow:hidden}
-  .card .art svg{position:absolute; inset:0; width:100%; height:100%}
-  .card .body{padding:16px 20px 20px}
-  .badge{position:absolute; top:13px; right:13px; z-index:2; font-size:10.5px; letter-spacing:.14em;
-    text-transform:uppercase; font-weight:600; padding:5px 10px; border-radius:99px;
-    color:var(--muted); background:rgba(255,255,255,.06); border:1px solid var(--glass-line);}
-  .card h3{font-family:'Fraunces',serif; font-weight:500; font-size:20px; margin:0 0 6px}
-  .card p{color:var(--muted); font-size:13px; line-height:1.55; margin:0}
-  .note{max-width:1140px; margin:0 auto 10px; padding:0 28px; color:var(--faint); font-size:13.5px}
-  footer{max-width:1140px; margin:0 auto; padding:20px 28px 50px; color:var(--faint);
-    font-size:13px; border-top:1px solid var(--glass-line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
-  footer a{color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0; background:var(--bg); color:var(--text); font:17px/1.6 var(--font); -webkit-font-smoothing:antialiased; padding-bottom:0}
+  a{color:var(--link)}
+  a:focus-visible, button:focus-visible, .lh-demo .pt:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  h1,h2,h3{margin:0; line-height:1.2; color:var(--text)}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px}
+  @media(max-width:640px){ .wrap{padding:0 18px} }
+  .skip{position:absolute; left:-9999px; top:8px; background:#fff; color:#0B1F3A; padding:8px 12px; z-index:100}
+  .skip:focus{left:12px}
+
+  /* lab header */
+  .lh-head{background:var(--surface); border-bottom:1px solid var(--line)}
+  .lh-head .wrap{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 28px; min-height:74px}
+  .lh-brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+  .lh-brand svg{width:42px; height:42px; flex:none}
+  .lh-brand b{display:block; font-size:27px; font-weight:800; letter-spacing:-.01em; line-height:1}
+  .lh-brand small{display:block; margin-top:3px; font-size:14px; font-weight:600; color:var(--text-3)}
+  .lh-nav{display:flex; flex-wrap:wrap; align-items:center; gap:4px 26px; font-weight:600; font-size:16px}
+  .lh-nav a{color:var(--text); text-decoration:none; padding:8px 0; border-bottom:3px solid transparent}
+  .lh-nav a:hover{border-bottom-color:var(--lab)}
+  @media(max-width:760px){ .lh-head .wrap{padding-top:12px; padding-bottom:10px} .lh-nav{width:100%; gap:2px 20px; font-size:15.5px} }
+
+  /* hero */
+  .lh-hero{background-color:var(--lab-deep); color:#fff; padding:64px 0 70px;
+    background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:32px 32px}
+  .lh-hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); gap:52px; align-items:center}
+  @media(max-width:960px){ .lh-hero{padding:44px 0 52px} .lh-hero .wrap{grid-template-columns:minmax(0,1fr); gap:32px} }
+  .lh-hero h1{color:#fff; font-size:clamp(34px,4.4vw,52px); font-weight:800; letter-spacing:-.015em; line-height:1.1; margin:0 0 18px}
+  .lh-lede{margin:0 0 28px; font-size:19px; line-height:1.6; color:rgba(255,255,255,.86); max-width:34em}
+  .lh-btns{display:flex; flex-wrap:wrap; gap:12px 14px}
+  .lh-btn{display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 24px; border-radius:6px; font-weight:700; font-size:17px; text-decoration:none}
+  .lh-btn-gold{background:var(--gold); color:#0B1F3A}
+  .lh-btn-gold:hover{background:var(--gold-dark); color:#0B1F3A}
+  .lh-btn-line{border:2px solid rgba(255,255,255,.85); color:#fff}
+  .lh-btn-line:hover{background:#fff; color:#0B1F3A}
+  .lh-jump{display:flex; flex-wrap:wrap; gap:8px 10px; margin:30px 0 0; padding:0; list-style:none}
+  .lh-jump a{display:inline-block; padding:6px 13px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); color:#fff; text-decoration:none; font-weight:600; font-size:15px}
+  .lh-jump a:hover{background:rgba(255,255,255,.2)}
+  .lh-jump span{color:rgba(255,255,255,.7); font-weight:600; margin-left:4px}
+
+  .lh-demo{margin:0; background:#fff; color:#1C2430; border-radius:10px; padding:20px 22px 20px; box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+  .lh-demo h2{color:#0B1F3A; font-size:19px; font-weight:700}
+  .lh-demo .hint{margin:2px 0 12px; color:#646E7D; font-size:15px}
+  .lh-demo svg{display:block; width:100%; height:auto; touch-action:none; user-select:none; -webkit-user-select:none; border:1px solid #D9DEE5; border-radius:6px; background:#FAFBFD}
+  .lh-demo .read{display:flex; flex-wrap:wrap; gap:6px 22px; margin:14px 0 2px; font-size:17px; color:#4A5565; font-variant-numeric:tabular-nums}
+  .lh-demo .read b{color:#0B1F3A; font-size:21px; margin-left:4px}
+  .lh-demo .more{margin:8px 0 0; font-size:15px; color:#4A5565}
+  .lh-demo .more a{color:#1F5FAE; font-weight:700}
+
+  /* topics and cards */
+  .lh-topic{padding:64px 0 8px; scroll-margin-top:12px}
+  .lh-topic:last-of-type{padding-bottom:64px}
+  .lh-topic-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin:0 0 22px}
+  .lh-topic-head h2{font-size:clamp(25px,2.6vw,30px); font-weight:800; letter-spacing:-.01em}
+  .lh-topic-head p{margin:0; color:var(--text-2); font-size:17px; flex:1 1 320px}
+  .lh-count{color:var(--lab-text); font-weight:700; font-size:15px}
+  .lh-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+  @media(max-width:980px){ .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px} }
+  @media(max-width:600px){ .lh-grid{grid-template-columns:minmax(0,1fr)} }
+  .lh-card{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; text-decoration:none; color:var(--text);
+    box-shadow:0 1px 2px rgba(16,24,40,.06); transition:box-shadow .15s, transform .15s}
+  .lh-card:hover{box-shadow:0 14px 30px -14px rgba(16,24,40,.4); transform:translateY(-2px); color:var(--text)}
+  @media (prefers-reduced-motion: reduce){ .lh-card, .lh-card:hover{transition:none; transform:none} }
+  .lh-ill{display:block; width:100%; height:auto; aspect-ratio:2/1; background:var(--ill-bg); border-bottom:1px solid var(--line)}
+  .lh-card-body{display:flex; flex-direction:column; flex:1; padding:18px 20px 20px}
+  .lh-card h3{font-size:20px; font-weight:700}
+  .lh-card p{margin:6px 0 0; color:var(--text-2); font-size:16px; line-height:1.5}
+  .lh-go{margin-top:auto; padding-top:14px; font-weight:700; font-size:15.5px; color:var(--lab-text)}
+  .lh-card:hover h3{text-decoration:underline; text-decoration-color:var(--lab); text-decoration-thickness:2px; text-underline-offset:4px}
+  .lh-seen{margin-left:8px; font-size:13px; font-weight:700; color:var(--text-3)}
+
+  /* drawing classes shared by every card picture */
+  .ill-grid{stroke:var(--ill-grid); stroke-width:1}
+  .ill-axis{stroke:var(--ill-axis); stroke-width:1.5; fill:none}
+  .ill-main{stroke:var(--ill-main); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .ill-thin{stroke:var(--ill-main); stroke-width:1.8; fill:none; stroke-linecap:round}
+  .ill-fill{fill:var(--ill-fill); stroke:none}
+  .ill-fill-line{fill:var(--ill-fill); stroke:var(--ill-main); stroke-width:1.5}
+  .ill-ink{stroke:var(--ill-ink); stroke-width:2.2; fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .ill-dash{stroke:var(--ill-ink); stroke-width:1.6; fill:none; stroke-dasharray:4 5; opacity:.7}
+  .ill-acc{stroke:var(--ill-acc); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .ill-acc-fill{fill:var(--ill-acc); stroke:none}
+  .ill-dot{fill:var(--ill-main); stroke:var(--ill-bg); stroke-width:2}
+  .ill-dot-acc{fill:var(--ill-acc); stroke:var(--ill-bg); stroke-width:2}
+  .ill-hole{fill:var(--ill-bg); stroke:var(--ill-main); stroke-width:2.4}
+  .ill-text{fill:var(--ill-ink); font:600 15px var(--font)}
+  .ill-text-sm{fill:var(--ill-ink); font:600 13px var(--font); opacity:.8}
+  .ill-solid{fill:var(--ill-ink); stroke:none}
+  .ill-acc-soft{fill:var(--ill-acc); opacity:.3; stroke:none}
+  .ill-main-soft{fill:var(--ill-main); opacity:.22; stroke:none}
+  .ill-ink-soft{fill:var(--ill-ink); opacity:.14; stroke:none}
+  .ill-ink-thin{stroke:var(--ill-ink); stroke-width:1.5; fill:none; opacity:.75; stroke-linecap:round; stroke-linejoin:round}
+  .ill-main-fill{fill:var(--ill-main); stroke:none}
+  .ill-grid-dot{fill:var(--ill-axis); opacity:.55}
+  .ill-card{fill:var(--surface); stroke:none}
+  .ill-axis-head{fill:var(--ill-axis); stroke:none}
+  .ill-ice{fill:var(--ill-main); opacity:.12; stroke:none}
+  .ill-on-dark{stroke:#fff; stroke-width:2.6; stroke-linecap:round; fill:none}
+
+  /* practice + about */
+  .lh-band{background:var(--sunk); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:56px 0}
+  .lh-feature{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .lh-feature .lh-ill{border-bottom:0; border-right:1px solid var(--line); height:100%}
+  .lh-feature div{padding:28px 32px 30px 0}
+  .lh-feature h2{font-size:28px; font-weight:800}
+  .lh-feature p{margin:8px 0 20px; color:var(--text-2); font-size:17.5px}
+  .lh-feature .lh-btn{background:var(--navy-800); color:#fff}
+  .lh-feature .lh-btn:hover{background:#1B3F72}
+  html[data-dark] .lh-feature .lh-btn{background:var(--gold); color:#0B1F3A}
+  @media(max-width:760px){ .lh-feature{grid-template-columns:minmax(0,1fr)} .lh-feature .lh-ill{border-right:0; border-bottom:1px solid var(--line)} .lh-feature div{padding:0 22px 24px} }
+  .lh-about{padding:64px 0 24px}
+  .lh-about > .wrap > h2{font-size:clamp(26px,2.8vw,32px); font-weight:800; margin:0 0 24px}
+  .lh-cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 40px}
+  @media(max-width:860px){ .lh-cols{grid-template-columns:minmax(0,1fr)} }
+  .lh-cols > div{border-top:3px solid var(--lab); padding-top:14px}
+  .lh-cols h3{font-size:20px; font-weight:700; margin:0 0 6px}
+  .lh-cols p{margin:0; color:var(--text-2); font-size:16.5px}
+  .lh-updates{margin:36px 0 0; padding:20px 24px; background:var(--sunk); border:1px solid var(--line); border-radius:10px}
+  .lh-updates h3{font-size:18px; font-weight:700; margin:0 0 8px}
+  .lh-updates ul{margin:0; padding:0; list-style:none; display:grid; gap:6px; color:var(--text-2); font-size:16px}
+  .lh-updates b{color:var(--lab-text); margin-right:8px}
+
+  /* footer */
+  .lh-foot{background:#0B1F3A; color:#C7D2E3; font-size:15.5px; margin-top:48px}
+  .lh-foot-cols{display:grid; grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)); gap:32px 48px; padding:52px 0 36px}
+  @media(max-width:800px){ .lh-foot-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .lh-foot-about{grid-column:1/-1} }
+  .lh-foot-about b{display:flex; align-items:center; gap:10px; color:#fff; font-size:22px; font-weight:800}
+  .lh-foot-about b svg{width:30px; height:30px}
+  .lh-foot-about p{margin:12px 0 0; max-width:30em}
+  .lh-foot h2{margin:0 0 14px; color:#fff; font-size:16px; font-weight:700}
+  .lh-foot ul{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+  .lh-foot a{color:#E6ECF5; text-decoration:none}
+  .lh-foot a:hover{color:#fff; text-decoration:underline}
+  .lh-legal{border-top:1px solid #24395C; padding:18px 0 84px; font-size:14px; color:#9FB0C8}
+  .kv-ad{max-width:1180px; margin:34px auto 0; padding:0 32px}
 </style>
+<style>
+  /* Physica: tags on cards, field cards, the field-page hero, and the launch demo */
+  .lh-tags{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0}
+  .lh-tag{display:inline-block; padding:2px 9px; border-radius:999px; background:var(--lab-tint); color:var(--lab-text); font-size:13.5px; font-weight:600}
+  .lh-tag-kind{background:var(--navy-800); color:#fff}
+  html[data-dark] .lh-tag-kind{background:var(--gold); color:#0B1F3A}
+  .lh-topic-head a.lh-more{font-weight:700; font-size:15.5px; color:var(--lab-text); white-space:nowrap}
+  .lh-saved{margin-left:8px; font-size:13px; font-weight:700; color:var(--text-3)}
+  .lh-crumb{margin:0 0 14px; font-size:15.5px; font-weight:600; color:rgba(255,255,255,.8)}
+  .lh-crumb a{color:#fff}
+  .lh-hero-pic{margin:0; background:#fff; border-radius:10px; padding:14px; box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+  .lh-hero-pic svg{display:block; width:100%; height:auto; border-radius:6px; background:#F1ECFC}
+  .lh-hero-pic svg{--ill-bg:#F1ECFC; --ill-grid:rgba(18,48,90,.08); --ill-axis:#9AA6B6; --ill-ink:#1C2430; --ill-main:#6C46D6; --ill-fill:#6C46D62E; --ill-acc:#E0A21C; --surface:#fff}
+  .lh-hero-pic figcaption{margin:10px 2px 0; font-size:15px; color:#4A5565}
+  .lh-hero-pic figcaption a{color:#5634B8; font-weight:700}
+  .lh-fields{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+  @media(max-width:980px){ .lh-fields{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px} }
+  @media(max-width:600px){ .lh-fields{grid-template-columns:minmax(0,1fr)} }
+  .lh-fields .lh-card h3{font-size:21px}
+  .lh-band h2.lh-band-h{font-size:clamp(25px,2.6vw,30px); font-weight:800; margin:0 0 22px}
+  .lh-demo .launch{cursor:grab}
+  .lh-demo .launch:active{cursor:grabbing}
+</style>
+<!--kv-strip-head-->
+<script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
+<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}</style>
 </head>
-<body>
-  <nav class="nav">
-    <a class="brand" href="index.html"><span class="mark">P</span> Physica</a>
-    <div class="links"><a href="index.html">← All fields</a></div>
-  </nav>
-  <header class="hero">
-    <div class="kicker">Field · Optical</div>
-    <h1>The Physics of <em>Light</em></h1>
-    <p>How light reflects, bends, focuses and interferes — from Snell's law and lenses to the bright and
-       dark fringes of interference and the colours of the spectrum. Every experiment in this field is live.</p>
-  </header>
-  <p class="note">Ten interactive experiments — all live.</p>
-  <section class="sec">
-    <div class="sec-head"><h2>Experiments</h2><span>10 experiments · all live</span><div class="rule"></div></div>
-    <div class="grid">
-      <a class="card live" href="reflection_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="20" y1="20" x2="150" y2="95" stroke="#ffffff" stroke-width="2"/><line x1="150" y1="20" x2="150" y2="110" stroke="#62d2a2" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="150" y1="95" x2="280" y2="20" stroke="#ffd27a" stroke-width="2"/><rect x="20" y="95" width="260" height="6" fill="#7cc4ff" opacity=".7"/></svg></div>
-        <div class="body"><h3>Reflection of Light</h3><p>Bounce light off flat, concave and convex mirrors — see the law of reflection and find the focal point.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="refraction_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><rect x="0" y="65" width="300" height="65" fill="rgba(60,120,180,.3)"/><line x1="40" y1="20" x2="150" y2="65" stroke="#ffffff" stroke-width="2"/><line x1="150" y1="20" x2="150" y2="110" stroke="#b89bff" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="150" y1="65" x2="230" y2="120" stroke="#ffd27a" stroke-width="2"/><line x1="150" y1="65" x2="260" y2="20" stroke="#62d2a2" stroke-width="1.4" opacity=".5"/></svg></div>
-        <div class="body"><h3>Refraction &amp; Snell's Law</h3><p>Watch light bend between materials, with total internal reflection past the critical angle.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="mirror_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="0" y1="65" x2="300" y2="65" stroke="#9ab2cc" stroke-width="1" opacity=".4"/><path d="M210 22 Q232 65 210 108" fill="none" stroke="#bfe3ff" stroke-width="2.5"/><line x1="70" y1="42" x2="210" y2="42" stroke="#ffd27a" stroke-width="1.6"/><line x1="210" y1="42" x2="120" y2="92" stroke="#ffd27a" stroke-width="1.6"/><line x1="70" y1="42" x2="120" y2="92" stroke="#62d2a2" stroke-width="1.6"/><line x1="70" y1="65" x2="70" y2="42" stroke="#eaf4ff" stroke-width="2.5"/><line x1="120" y1="65" x2="120" y2="92" stroke="#b89bff" stroke-width="2.5"/></svg></div>
-        <div class="body"><h3>Mirror Ray Diagrams</h3><p>Trace principal rays off a concave or convex mirror to locate the real or virtual image.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="lens_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="0" y1="65" x2="300" y2="65" stroke="#9ab2cc" stroke-width="1" opacity=".4"/><path d="M150 18 Q166 65 150 112 Q134 65 150 18" fill="rgba(124,196,255,.12)" stroke="#bfe3ff" stroke-width="2"/><line x1="50" y1="40" x2="150" y2="40" stroke="#ffd27a" stroke-width="1.6"/><line x1="150" y1="40" x2="250" y2="92" stroke="#ffd27a" stroke-width="1.6"/><line x1="50" y1="40" x2="250" y2="92" stroke="#62d2a2" stroke-width="1.6"/><line x1="50" y1="65" x2="50" y2="40" stroke="#eaf4ff" stroke-width="2.5"/><line x1="250" y1="65" x2="250" y2="92" stroke="#b89bff" stroke-width="2.5"/></svg></div>
-        <div class="body"><h3>Lens Ray Diagrams</h3><p>Move an object near a converging or diverging lens and trace the rays that form its image.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="double_slit_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="80" y1="20" x2="80" y2="110" stroke="#9ab2cc" stroke-width="2"/><circle cx="80" cy="56" r="3" fill="#101a30" stroke="#7cc4ff"/><circle cx="80" cy="74" r="3" fill="#101a30" stroke="#7cc4ff"/><g fill="#7cc4ff"><rect x="240" y="22" width="10" height="6" opacity=".5"/><rect x="240" y="40" width="10" height="12" opacity=".8"/><rect x="240" y="60" width="10" height="16"/><rect x="240" y="84" width="10" height="12" opacity=".8"/><rect x="240" y="104" width="10" height="6" opacity=".5"/></g></svg></div>
-        <div class="body"><h3>Double-Slit Interference</h3><p>Send waves through two slits and watch the bright and dark interference fringes appear on the screen.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="single_slit_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="80" y1="20" x2="80" y2="58" stroke="#9ab2cc" stroke-width="2"/><line x1="80" y1="72" x2="80" y2="110" stroke="#9ab2cc" stroke-width="2"/><g fill="#7cc4ff"><rect x="240" y="34" width="10" height="62"/><rect x="240" y="22" width="10" height="8" opacity=".55"/><rect x="240" y="100" width="10" height="8" opacity=".55"/></g><path d="M255 65 Q272 30 288 22 M255 65 Q272 100 288 108" fill="none" stroke="#ffd27a" stroke-width="1.2" opacity=".6"/></svg></div>
-        <div class="body"><h3>Single-Slit Diffraction</h3><p>Squeeze light through one narrow slit and watch it spread into a broad central band with side fringes.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="dispersion_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="30" y1="65" x2="150" y2="65" stroke="#ffffff" stroke-width="2"/><line x1="150" y1="65" x2="280" y2="30" stroke="#ff6b6b" stroke-width="1.6"/><line x1="150" y1="65" x2="280" y2="50" stroke="#ffd27a" stroke-width="1.6"/><line x1="150" y1="65" x2="280" y2="70" stroke="#62d2a2" stroke-width="1.6"/><line x1="150" y1="65" x2="280" y2="90" stroke="#7cc4ff" stroke-width="1.6"/><line x1="150" y1="65" x2="280" y2="110" stroke="#b89bff" stroke-width="1.6"/></svg></div>
-        <div class="body"><h3>Dispersion &amp; the Spectrum</h3><p>Split white light through a prism into the full rainbow of colours — violet bends most, red least.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="polarization_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><line x1="10" y1="65" x2="290" y2="65" stroke="#7cc4ff" stroke-width="1" opacity=".4"/><circle cx="95" cy="65" r="30" fill="rgba(20,34,56,.7)" stroke="#9ab2cc" stroke-width="1.6"/><g stroke="#7cc4ff" stroke-width="1.2" opacity=".7"><line x1="95" y1="37" x2="95" y2="93"/><line x1="83" y1="40" x2="83" y2="90"/><line x1="107" y1="40" x2="107" y2="90"/></g><circle cx="200" cy="65" r="30" fill="rgba(20,34,56,.7)" stroke="#9ab2cc" stroke-width="1.6"/><g stroke="#7cc4ff" stroke-width="1.2" opacity=".7"><line x1="172" y1="65" x2="228" y2="65"/><line x1="174" y1="53" x2="226" y2="53"/><line x1="174" y1="77" x2="226" y2="77"/></g><line x1="50" y1="50" x2="50" y2="80" stroke="#ff8a8a" stroke-width="2"/><rect x="252" y="55" width="20" height="20" fill="#1a2a18" stroke="#9ab2cc"/></svg></div>
-        <div class="body"><h3>Polarization &amp; Malus's Law</h3><p>Chain polarizing filters and watch light dim by cos²θ — even reappearing through three crossed filters.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="diffraction_grating_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><g stroke="#9ab2cc" stroke-width="2"><line x1="80" y1="18" x2="80" y2="30"/><line x1="80" y1="36" x2="80" y2="48"/><line x1="80" y1="54" x2="80" y2="66"/><line x1="80" y1="72" x2="80" y2="84"/><line x1="80" y1="90" x2="80" y2="102"/><line x1="80" y1="108" x2="80" y2="115"/></g><g fill="#67e8a0"><rect x="240" y="20" width="10" height="4"/><rect x="240" y="45" width="10" height="5"/><rect x="240" y="62" width="10" height="6"/><rect x="240" y="80" width="10" height="5"/><rect x="240" y="105" width="10" height="4"/></g><path d="M85 65 L240 24 M85 65 L240 65 M85 65 L240 106" stroke="#ffd27a" stroke-width="1" opacity=".5"/></svg></div>
-        <div class="body"><h3>Diffraction Grating</h3><p>Add slits one by one and watch the double-slit's soft fringes sharpen into the razor-thin lines of a spectrometer.</p><span class="go">Open simulator →</span></div></a>
-      <a class="card live" href="thin_film_simulator.html"><span class="badge live">Live</span>
-        <div class="art"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#101a30"/><rect x="30" y="58" width="240" height="18" fill="rgba(124,196,255,.15)" stroke="#7cc4ff" stroke-width="1.2"/><line x1="90" y1="20" x2="130" y2="58" stroke="#eef4fb" stroke-width="2"/><line x1="130" y1="58" x2="170" y2="20" stroke="#ffd27a" stroke-width="2"/><line x1="130" y1="58" x2="150" y2="76" stroke="#7cc4ff" stroke-width="1.6"/><line x1="150" y1="76" x2="170" y2="58" stroke="#7cc4ff" stroke-width="1.6"/><line x1="170" y1="58" x2="210" y2="20" stroke="#ffd27a" stroke-width="2" opacity=".75"/><circle cx="252" cy="30" r="14" fill="#8fe0b0"/></svg></div>
-        <div class="body"><h3>Thin-Film Interference</h3><p>Tune a soap film's thickness and watch colours cancel and reinforce — then flip to a lens coating and null the reflection.</p><span class="go">Open simulator →</span></div></a>
+<body class="lab-home lab-field">
+<a class="skip" href="#experiments">Skip to the experiments</a>
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/" aria-current="page">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li></ul></div></nav>
+
+<section class="lh-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <p class="lh-crumb"><a href="index.html">Physica</a> &rsaquo; Light &amp; Optics</p>
+      <h1 id="hero-h">The Physics of Light</h1>
+      <p class="lh-lede">How light reflects, bends, focuses and interferes — from Snell's law and lenses to the bright and dark fringes of interference and the colours of the spectrum. Every experiment in this field is live.</p>
+      <div class="lh-btns">
+        <a class="lh-btn lh-btn-gold" href="#experiments">See all 10 experiments</a>
+        <a class="lh-btn lh-btn-line" href="reflection_simulator.html">Start with Reflection of Light</a>
+      </div>
     </div>
-  </section>
-  <footer><span>Physica · Optical — built for curiosity.</span><span><a href="index.html">← Back to all fields</a> · <a href="https://knovay.com/privacy.html">Privacy</a></span></footer>
+    <figure class="lh-hero-pic">
+      <svg class="" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-fill" d="M160 22 L110 128 L210 128 Z"/><path class="ill-main" d="M160 22 L110 128 L210 128 Z"/><path class="ill-ink" d="M24 104 L134 77.1"/><path d="M134 77.1 L185 70" stroke="#D93F3F" stroke-width="2" fill="none" opacity=".55"/><path d="M185 70 L303.8 91.7" stroke="#D93F3F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 72" stroke="#EB8A2F" stroke-width="2" fill="none" opacity=".55"/><path d="M185 72 L301.4 104" stroke="#EB8A2F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 74" stroke="#E9C23B" stroke-width="2" fill="none" opacity=".55"/><path d="M185 74 L297.8 116" stroke="#E9C23B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 76" stroke="#3FA45B" stroke-width="2" fill="none" opacity=".55"/><path d="M185 76 L292.9 127.6" stroke="#3FA45B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 78" stroke="#2F7FD8" stroke-width="2" fill="none" opacity=".55"/><path d="M185 78 L286.8 138.6" stroke="#2F7FD8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 80" stroke="#7357D8" stroke-width="2" fill="none" opacity=".55"/><path d="M185 80 L279.6 148.9" stroke="#7357D8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </figure>
+  </div>
+</section>
+
+<main id="experiments">
+<section class="lh-topic" aria-labelledby="h-exp"><div class="wrap">
+<div class="lh-topic-head"><h2 id="h-exp">Experiments</h2><p>How light reflects, bends, focuses, interferes and splits into colors.</p><span class="lh-count">10 experiments</span></div>
+<div class="lh-grid"><a class="lh-card" href="reflection_simulator.html" data-file="reflection_simulator.html" data-s="reflection of light  bounce light off flat, concave and convex mirrors — see the law of reflection and find the focal point."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><rect class="ill-ink-soft" x="40" y="124" width="240" height="8" rx="0"/><path class="ill-ink" d="M40 124 L280 124"/><path class="ill-dash" d="M160 124 L160 18"/><path class="ill-acc" d="M68.1 46.9 L111 82.9"/><path class="ill-acc-fill" d="M118.6 89.3 L107.4 87.1 L114.5 78.6 Z"/><path class="ill-acc" d="M114 85.4 L160 124"/><path class="ill-acc" d="M160 124 L244.3 53.3"/><path class="ill-acc-fill" d="M251.9 46.9 L247.8 57.5 L240.7 49.1 Z"/><path class="ill-thin" d="M135.5 103.4 A32 32 0 0 1 160 92"/><path class="ill-thin" d="M160 92 A32 32 0 0 1 184.5 103.4"/></svg><span class="lh-card-body"><h3>Reflection of Light</h3><p>Bounce light off flat, concave and convex mirrors — see the law of reflection and find the focal point.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="refraction_simulator.html" data-file="refraction_simulator.html" data-s="refraction &amp; snell&#x27;s law  watch light bend between materials, with total internal reflection past the critical angle."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><rect class="ill-main-soft" x="20" y="76" width="280" height="84" rx="0"/><path class="ill-main" d="M20 76 L300 76"/><path class="ill-dash" d="M160 8 L160 152"/><path class="ill-acc" d="M98.4 -2.8 L126.1 32.7"/><path class="ill-acc-fill" d="M132.3 40.5 L121.8 36 L130.5 29.3 Z"/><path class="ill-acc" d="M129.2 36.6 L160 76"/><path class="ill-acc" d="M160 76 L195.3 154.4"/><path class="ill-acc-fill" d="M199.4 163.5 L190.3 156.7 L200.3 152.2 Z"/><path class="ill-ink-thin" d="M160 76 L215.4 146.9"/><path class="ill-ink-thin" d="M141.5 52.4 A30 30 0 0 1 160 46"/><path class="ill-ink-thin" d="M160 106 A30 30 0 0 0 172.3 103.4"/><text class="ill-text-sm" x="40" y="64" text-anchor="start" dominant-baseline="central">air</text><text class="ill-text-sm" x="40" y="140" text-anchor="start" dominant-baseline="central">glass</text></svg><span class="lh-card-body"><h3>Refraction &amp; Snell's Law</h3><p>Watch light bend between materials, with total internal reflection past the critical angle.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="mirror_simulator.html" data-file="mirror_simulator.html" data-s="mirror ray diagrams  trace principal rays off a concave or convex mirror to locate the real or virtual image."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-main" d="M289.6 9.6 A150 150 0 0 0 289.6 150.4"/><path class="ill-axis" d="M20 80 L300 80"/><path class="ill-thin" d="M52 80 L52 55"/><path class="ill-main-fill" d="M52 46 L57 55 L47 55 Z"/><path class="ill-acc" d="M158.2 80 L158.2 88.6"/><path class="ill-acc-fill" d="M158.2 97.6 L153.3 88.6 L163.2 88.6 Z"/><path class="ill-acc" d="M52 46 L275.9 46 L158.2 97.6"/><path class="ill-acc" d="M52 46 L273 97.6 L158.2 97.6"/><circle class="ill-dot" cx="197" cy="80" r="3.5"/><text class="ill-text-sm" x="197" y="68" text-anchor="middle" dominant-baseline="central">F</text></svg><span class="lh-card-body"><h3>Mirror Ray Diagrams</h3><p>Trace principal rays off a concave or convex mirror to locate the real or virtual image.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="lens_simulator.html" data-file="lens_simulator.html" data-s="lens ray diagrams  move an object near a converging or diverging lens and trace the rays that form its image."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-axis" d="M20 80 L300 80"/><path class="ill-fill" d="M160 20 Q 178 80 160 140 Q 142 80 160 20 Z"/><path class="ill-main" d="M160 20 Q 178 80 160 140 Q 142 80 160 20 Z"/><path class="ill-thin" d="M56 80 L56 55"/><path class="ill-main-fill" d="M56 46 L61 55 L51 55 Z"/><path class="ill-acc" d="M281.3 80 L281.3 110.7"/><path class="ill-acc-fill" d="M281.3 119.7 L276.4 110.7 L286.3 110.7 Z"/><path class="ill-acc" d="M56 46 L160 46 L281.3 119.7"/><path class="ill-acc" d="M56 46 L281.3 119.7"/><circle class="ill-dot" cx="104" cy="80" r="3.5"/><circle class="ill-dot" cx="216" cy="80" r="3.5"/></svg><span class="lh-card-body"><h3>Lens Ray Diagrams</h3><p>Move an object near a converging or diverging lens and trace the rays that form its image.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="double_slit_simulator.html" data-file="double_slit_simulator.html" data-s="double-slit interference  send waves through two slits and watch the bright and dark interference fringes appear on the screen."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-ink" d="M70 10 L70 58"/><path class="ill-ink" d="M70 68 L70 92"/><path class="ill-ink" d="M70 102 L70 150"/><path class="ill-thin" d="M80 80.3 A20 20 0 0 0 80 45.7"/><path class="ill-ink-thin" d="M90 97.6 A40 40 0 0 0 90 28.4"/><path class="ill-thin" d="M100 115 A60 60 0 0 0 100 11"/><path class="ill-ink-thin" d="M110 132.3 A80 80 0 0 0 110 -6.3"/><path class="ill-thin" d="M120 149.6 A100 100 0 0 0 120 -23.6"/><path class="ill-thin" d="M80 114.3 A20 20 0 0 0 80 79.7"/><path class="ill-ink-thin" d="M90 131.6 A40 40 0 0 0 90 62.4"/><path class="ill-thin" d="M100 149 A60 60 0 0 0 100 45"/><path class="ill-ink-thin" d="M110 166.3 A80 80 0 0 0 110 27.7"/><path class="ill-thin" d="M120 183.6 A100 100 0 0 0 120 10.4"/><path class="ill-ink" d="M262 14 L262 146"/><rect x="266" y="16" width="10.4" height="8" class="ill-acc-fill" opacity="0.38"/><rect x="266" y="26" width="6.6" height="8" class="ill-acc-fill" opacity="0.27"/><rect x="266" y="36" width="17.8" height="8" class="ill-acc-fill" opacity="0.59"/><rect x="266" y="46" width="19.8" height="8" class="ill-acc-fill" opacity="0.65"/><rect x="266" y="56" width="7" height="8" class="ill-acc-fill" opacity="0.28"/><rect x="266" y="66" width="14.7" height="8" class="ill-acc-fill" opacity="0.50"/><rect x="266" y="76" width="32" height="8" class="ill-acc-fill" opacity="1.00"/><rect x="266" y="86" width="14.7" height="8" class="ill-acc-fill" opacity="0.50"/><rect x="266" y="96" width="7" height="8" class="ill-acc-fill" opacity="0.28"/><rect x="266" y="106" width="19.8" height="8" class="ill-acc-fill" opacity="0.65"/><rect x="266" y="116" width="17.8" height="8" class="ill-acc-fill" opacity="0.59"/><rect x="266" y="126" width="6.6" height="8" class="ill-acc-fill" opacity="0.27"/><rect x="266" y="136" width="10.4" height="8" class="ill-acc-fill" opacity="0.38"/><path class="ill-ink-thin" d="M30 50 v60 M44 50 v60 M58 50 v60"/></svg><span class="lh-card-body"><h3>Double-Slit Interference</h3><p>Send waves through two slits and watch the bright and dark interference fringes appear on the screen.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="single_slit_simulator.html" data-file="single_slit_simulator.html" data-s="single-slit diffraction  squeeze light through one narrow slit and watch it spread into a broad central band with side fringes."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-ink" d="M80 10 L80 70"/><path class="ill-ink" d="M80 90 L80 150"/><path class="ill-thin" d="M90 97.3 A20 20 0 0 0 90 62.7"/><path class="ill-ink-thin" d="M100 114.6 A40 40 0 0 0 100 45.4"/><path class="ill-thin" d="M110 132 A60 60 0 0 0 110 28"/><path class="ill-ink-thin" d="M120 149.3 A80 80 0 0 0 120 10.7"/><path class="ill-thin" d="M130 166.6 A100 100 0 0 0 130 -6.6"/><path class="ill-ink" d="M232 14 L232 146"/><path class="ill-acc" d="M237 14 L237.2 15 L237.4 16 L237.6 17 L237.8 18 L238 19 L238.2 20 L238.4 21 L238.5 22 L238.7 23 L238.7 24 L238.8 25 L238.8 26 L238.8 27 L238.8 28 L238.7 29 L238.5 30 L238.4 31 L238.1 32 L237.9 33 L237.7 34 L237.4 35 L237.1 36 L236.9 37 L236.6 38 L236.4 39 L236.2 40 L236.1 41 L236 42 L236 43 L236.1 44 L236.4 45 L236.7 46 L237.2 47 L237.8 48 L238.5 49 L239.4 50 L240.5 51 L241.8 52 L243.2 53 L244.8 54 L246.5 55 L248.4 56 L250.5 57 L252.6 58 L255 59 L257.4 60 L259.9 61 L262.5 62 L265.2 63 L267.9 64 L270.6 65 L273.3 66 L275.9 67 L278.5 68 L281 69 L283.3 70 L285.6 71 L287.6 72 L289.5 73 L291.2 74 L292.6 75 L293.8 76 L294.8 77 L295.4 78 L295.9 79 L296 80 L295.9 81 L295.4 82 L294.8 83 L293.8 84 L292.6 85 L291.2 86 L289.5 87 L287.6 88 L285.6 89 L283.3 90 L281 91 L278.5 92 L275.9 93 L273.3 94 L270.6 95 L267.9 96 L265.2 97 L262.5 98 L259.9 99 L257.4 100 L255 101 L252.6 102 L250.5 103 L248.4 104 L246.5 105 L244.8 106 L243.2 107 L241.8 108 L240.5 109 L239.4 110 L238.5 111 L237.8 112 L237.2 113 L236.7 114 L236.4 115 L236.1 116 L236 117 L236 118 L236.1 119 L236.2 120 L236.4 121 L236.6 122 L236.9 123 L237.1 124 L237.4 125 L237.7 126 L237.9 127 L238.1 128 L238.4 129 L238.5 130 L238.7 131 L238.8 132 L238.8 133 L238.8 134 L238.8 135 L238.7 136 L238.7 137 L238.5 138 L238.4 139 L238.2 140 L238 141 L237.8 142 L237.6 143 L237.4 144 L237.2 145 L237 146"/><path class="ill-ink-thin" d="M30 50 v60 M44 50 v60 M58 50 v60"/></svg><span class="lh-card-body"><h3>Single-Slit Diffraction</h3><p>Squeeze light through one narrow slit and watch it spread into a broad central band with side fringes.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="dispersion_simulator.html" data-file="dispersion_simulator.html" data-s="dispersion &amp; the spectrum  split white light through a prism into the full rainbow of colours — violet bends most, red least."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-fill" d="M160 22 L110 128 L210 128 Z"/><path class="ill-main" d="M160 22 L110 128 L210 128 Z"/><path class="ill-ink" d="M24 104 L134 77.1"/><path d="M134 77.1 L185 70" stroke="#D93F3F" stroke-width="2" fill="none" opacity=".55"/><path d="M185 70 L303.8 91.7" stroke="#D93F3F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 72" stroke="#EB8A2F" stroke-width="2" fill="none" opacity=".55"/><path d="M185 72 L301.4 104" stroke="#EB8A2F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 74" stroke="#E9C23B" stroke-width="2" fill="none" opacity=".55"/><path d="M185 74 L297.8 116" stroke="#E9C23B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 76" stroke="#3FA45B" stroke-width="2" fill="none" opacity=".55"/><path d="M185 76 L292.9 127.6" stroke="#3FA45B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 78" stroke="#2F7FD8" stroke-width="2" fill="none" opacity=".55"/><path d="M185 78 L286.8 138.6" stroke="#2F7FD8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 77.1 L185 80" stroke="#7357D8" stroke-width="2" fill="none" opacity=".55"/><path d="M185 80 L279.6 148.9" stroke="#7357D8" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="lh-card-body"><h3>Dispersion &amp; the Spectrum</h3><p>Split white light through a prism into the full rainbow of colours — violet bends most, red least.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="polarization_simulator.html" data-file="polarization_simulator.html" data-s="polarization &amp; malus&#x27;s law  chain polarizing filters and watch light dim by cos²θ — even reappearing through three crossed filters."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-axis" d="M20 80 L300 80"/><path class="ill-ink-thin" d="M20 80 L20.4 77.5 L20.9 75 L21.4 72.6 L21.8 70.4 L22.2 68.3 L22.7 66.5 L23.1 65 L23.6 63.7 L24.1 62.8 L24.5 62.2 L24.9 62 L25.4 62.1 L25.9 62.6 L26.3 63.5 L26.8 64.7 L27.2 66.1 L27.6 67.9 L28.1 69.9 L28.6 72.1 L29 74.4 L29.4 76.9 L29.9 79.4 L30.4 82 L30.8 84.5 L31.2 86.9 L31.7 89.2 L32.1 91.3 L32.6 93.1 L33 94.7 L33.5 96 L34 97 L34.4 97.7 L34.9 98 L35.3 97.9 L35.8 97.5 L36.2 96.7 L36.6 95.6 L37.1 94.2 L37.5 92.5 L38 90.6 L38.5 88.4 L38.9 86.1 L39.4 83.7 L39.8 81.1 L40.2 78.6 L40.7 76.1 L41.1 73.6 L41.6 71.3 L42 69.2 L42.5 67.3 L43 65.6 L43.4 64.2 L43.9 63.2 L44.3 62.4 L44.8 62.1 L45.2 62 L45.6 62.4 L46.1 63.1 L46.5 64.1 L47 65.4 L47.5 67.1 L47.9 69 L48.4 71.1 L48.8 73.4 L49.2 75.8 L49.7 78.3 L50.1 80.8 L50.6 83.4 L51 85.8 L51.5 88.2 L52 90.4 L52.4 92.3 L52.9 94 L53.3 95.5 L53.8 96.6 L54.2 97.4 L54.6 97.9 L55.1 98 L55.5 97.7 L56 97.1 L56.5 96.2 L56.9 94.9 L57.4 93.3 L57.8 91.5 L58.2 89.4 L58.7 87.1 L59.1 84.7 L59.6 82.3 L60 79.7 L60.5 77.2 L61 74.7 L61.4 72.3 L61.9 70.1 L62.3 68.1 L62.8 66.3 L63.2 64.8 L63.6 63.6 L64.1 62.7 L64.5 62.2 L65 62 L65.5 62.2 L65.9 62.7 L66.3 63.6 L66.8 64.8 L67.2 66.3 L67.7 68.1 L68.2 70.1 L68.6 72.3 L69 74.7 L69.5 77.2 L70 79.7 L70.4 82.3 L70.8 84.7 L71.3 87.1 L71.8 89.4 L72.2 91.5 L72.7 93.3 L73.1 94.9 L73.5 96.2 L74 97.1 L74.5 97.7 L74.9 98 L75.3 97.9 L75.8 97.4 L76.2 96.6 L76.7 95.5 L77.2 94 L77.6 92.3 L78 90.4 L78.5 88.2 L79 85.8 L79.4 83.4 L79.8 80.8 L80.3 78.3 L80.8 75.8 L81.2 73.4 L81.7 71.1 L82.1 69 L82.5 67.1 L83 65.4 L83.5 64.1 L83.9 63.1 L84.3 62.4 L84.8 62 L85.2 62.1 L85.7 62.4 L86.2 63.2 L86.6 64.2 L87 65.6 L87.5 67.3 L88 69.2 L88.4 71.3 L88.8 73.6 L89.3 76.1 L89.8 78.6 L90.2 81.1 L90.7 83.7 L91.1 86.1 L91.5 88.4 L92 90.6"/><path class="ill-ink-thin" d="M20 63.2 L20.4 62.5 L20.9 62.1 L21.4 62 L21.8 62.3 L22.2 63 L22.7 64 L23.1 65.3 L23.6 67 L24.1 68.8 L24.5 70.9 L24.9 73.2 L25.4 75.6 L25.9 78.1 L26.3 80.7 L26.8 83.2 L27.2 85.7 L27.6 88 L28.1 90.2 L28.6 92.2 L29 93.9 L29.4 95.4 L29.9 96.6 L30.4 97.4 L30.8 97.9 L31.2 98 L31.7 97.8 L32.1 97.2 L32.6 96.2 L33 95 L33.5 93.4 L34 91.6 L34.4 89.6 L34.9 87.3 L35.3 84.9 L35.8 82.4 L36.2 79.9 L36.6 77.4 L37.1 74.9 L37.5 72.5 L38 70.3 L38.5 68.2 L38.9 66.4 L39.4 64.9 L39.8 63.7 L40.2 62.8 L40.7 62.2 L41.1 62 L41.6 62.2 L42 62.7 L42.5 63.5 L43 64.7 L43.4 66.2 L43.9 68 L44.3 70 L44.8 72.2 L45.2 74.5 L45.6 77 L46.1 79.5 L46.5 82.1 L47 84.6 L47.5 87 L47.9 89.3 L48.4 91.3 L48.8 93.2 L49.2 94.8 L49.7 96.1 L50.1 97.1 L50.6 97.7 L51 98 L51.5 97.9 L52 97.5 L52.4 96.7 L52.9 95.6 L53.3 94.2 L53.8 92.4 L54.2 90.5 L54.6 88.3 L55.1 86 L55.5 83.5 L56 81 L56.5 78.5 L56.9 76 L57.4 73.5 L57.8 71.2 L58.2 69.1 L58.7 67.2 L59.1 65.5 L59.6 64.2 L60 63.1 L60.5 62.4 L61 62 L61.4 62 L61.9 62.4 L62.3 63.1 L62.8 64.1 L63.2 65.5 L63.6 67.2 L64.1 69.1 L64.5 71.2 L65 73.5 L65.5 75.9 L65.9 78.4 L66.3 81 L66.8 83.5 L67.2 85.9 L67.7 88.3 L68.2 90.4 L68.6 92.4 L69 94.1 L69.5 95.5 L70 96.7 L70.4 97.5 L70.8 97.9 L71.3 98 L71.8 97.7 L72.2 97.1 L72.7 96.1 L73.1 94.8 L73.5 93.2 L74 91.4 L74.5 89.3 L74.9 87 L75.3 84.6 L75.8 82.1 L76.2 79.6 L76.7 77.1 L77.2 74.6 L77.6 72.2 L78 70 L78.5 68 L79 66.2 L79.4 64.7 L79.8 63.5 L80.3 62.7 L80.8 62.2 L81.2 62 L81.7 62.2 L82.1 62.7 L82.5 63.6 L83 64.9 L83.5 66.4 L83.9 68.2 L84.3 70.2 L84.8 72.4 L85.2 74.8 L85.7 77.3 L86.2 79.8 L86.6 82.4 L87 84.9 L87.5 87.3 L88 89.5 L88.4 91.6 L88.8 93.4 L89.3 94.9 L89.8 96.2 L90.2 97.2 L90.7 97.8 L91.1 98 L91.5 97.9 L92 97.4"/><ellipse class="ill-fill" cx="112" cy="80" rx="12" ry="44"/><ellipse class="ill-main" cx="112" cy="80" rx="12" ry="44"/><path class="ill-main" d="M112 116 L112 44"/><ellipse class="ill-fill" cx="212" cy="80" rx="12" ry="44"/><ellipse class="ill-acc" cx="212" cy="80" rx="12" ry="44"/><path class="ill-acc" d="M206.3 105.5 L217.7 54.5"/><path class="ill-main" d="M124 80 L124.5 76.4 L125 72.9 L125.4 69.6 L125.9 66.5 L126.4 63.7 L126.8 61.3 L127.3 59.2 L127.8 57.7 L128.3 56.6 L128.8 56.1 L129.2 56.1 L129.7 56.6 L130.2 57.6 L130.7 59.2 L131.1 61.2 L131.6 63.6 L132.1 66.4 L132.6 69.4 L133 72.8 L133.5 76.2 L134 79.8 L134.4 83.4 L134.9 86.9 L135.4 90.2 L135.9 93.3 L136.3 96.2 L136.8 98.6 L137.3 100.7 L137.8 102.2 L138.2 103.3 L138.7 103.9 L139.2 104 L139.7 103.5 L140.2 102.5 L140.6 100.9 L141.1 99 L141.6 96.6 L142.1 93.8 L142.5 90.7 L143 87.4 L143.5 83.9 L143.9 80.4 L144.4 76.8 L144.9 73.3 L145.4 70 L145.8 66.8 L146.3 64 L146.8 61.5 L147.3 59.4 L147.8 57.8 L148.2 56.7 L148.7 56.1 L149.2 56 L149.7 56.5 L150.1 57.5 L150.6 59 L151.1 60.9 L151.6 63.3 L152 66 L152.5 69.1 L153 72.4 L153.4 75.9 L153.9 79.4 L154.4 83 L154.9 86.5 L155.3 89.9 L155.8 93 L156.3 95.9 L156.8 98.4 L157.2 100.5 L157.7 102.1 L158.2 103.2 L158.7 103.9 L159.2 104 L159.6 103.5 L160.1 102.6 L160.6 101.1 L161.1 99.2 L161.5 96.8 L162 94.1 L162.5 91.1 L162.9 87.8 L163.4 84.3 L163.9 80.8 L164.4 77.2 L164.8 73.7 L165.3 70.3 L165.8 67.1 L166.3 64.3 L166.8 61.8 L167.2 59.6 L167.7 58 L168.2 56.8 L168.7 56.1 L169.1 56 L169.6 56.4 L170.1 57.4 L170.6 58.8 L171 60.7 L171.5 63 L172 65.7 L172.4 68.8 L172.9 72 L173.4 75.5 L173.9 79.1 L174.3 82.6 L174.8 86.2 L175.3 89.5 L175.8 92.7 L176.2 95.6 L176.7 98.1 L177.2 100.3 L177.7 102 L178.2 103.1 L178.6 103.8 L179.1 104 L179.6 103.6 L180.1 102.7 L180.5 101.3 L181 99.4 L181.5 97.1 L181.9 94.4 L182.4 91.4 L182.9 88.1 L183.4 84.7 L183.8 81.1 L184.3 77.6 L184.8 74 L185.3 70.6 L185.8 67.5 L186.2 64.6 L186.7 62 L187.2 59.8 L187.7 58.1 L188.1 56.9 L188.6 56.2 L189.1 56 L189.6 56.4 L190 57.2 L190.5 58.6 L191 60.5 L191.4 62.8 L191.9 65.4 L192.4 68.4 L192.9 71.7 L193.3 75.1 L193.8 78.7 L194.3 82.3 L194.8 85.8 L195.2 89.2 L195.7 92.4 L196.2 95.3 L196.7 97.9 L197.2 100.1 L197.6 101.8 L198.1 103 L198.6 103.8 L199.1 104 L199.5 103.7 L200 102.8"/><path class="ill-acc" d="M224 80 L224.5 77.9 L224.9 75.9 L225.4 73.9 L225.9 72.1 L226.4 70.5 L226.8 69.1 L227.3 67.9 L227.8 67 L228.3 66.4 L228.8 66 L229.2 66 L229.7 66.3 L230.2 66.9 L230.7 67.8 L231.1 69 L231.6 70.4 L232.1 72 L232.6 73.8 L233 75.8 L233.5 77.8 L234 79.9 L234.4 82 L234.9 84 L235.4 86 L235.9 87.8 L236.3 89.4 L236.8 90.9 L237.3 92.1 L237.8 93 L238.2 93.6 L238.7 93.9 L239.2 94 L239.7 93.7 L240.2 93.1 L240.6 92.2 L241.1 91.1 L241.6 89.7 L242.1 88.1 L242.5 86.3 L243 84.3 L243.5 82.3 L243.9 80.2 L244.4 78.1 L244.9 76.1 L245.4 74.1 L245.8 72.3 L246.3 70.7 L246.8 69.2 L247.3 68 L247.8 67.1 L248.2 66.4 L248.7 66.1 L249.2 66 L249.7 66.3 L250.1 66.9 L250.6 67.7 L251.1 68.9 L251.6 70.3 L252 71.9 L252.5 73.6 L253 75.6 L253.4 77.6 L253.9 79.7 L254.4 81.8 L254.9 83.8 L255.3 85.8 L255.8 87.6 L256.3 89.3 L256.8 90.7 L257.2 91.9 L257.7 92.9 L258.2 93.6 L258.7 93.9 L259.1 94 L259.6 93.7 L260.1 93.2 L260.6 92.3 L261.1 91.2 L261.5 89.8 L262 88.2 L262.5 86.5 L262.9 84.5 L263.4 82.5 L263.9 80.4 L264.4 78.4 L264.9 76.3 L265.3 74.3 L265.8 72.5 L266.3 70.8 L266.8 69.4 L267.2 68.1 L267.7 67.2 L268.2 66.5 L268.6 66.1 L269.1 66 L269.6 66.2 L270.1 66.8 L270.6 67.6 L271 68.7 L271.5 70.1 L272 71.7 L272.4 73.4 L272.9 75.4 L273.4 77.4 L273.9 79.5 L274.4 81.5 L274.8 83.6 L275.3 85.6 L275.8 87.4 L276.2 89.1 L276.7 90.6 L277.2 91.8 L277.7 92.8 L278.1 93.5 L278.6 93.9 L279.1 94 L279.6 93.8 L280.1 93.2 L280.5 92.4 L281 91.3 L281.5 90 L281.9 88.4 L282.4 86.6 L282.9 84.7 L283.4 82.7 L283.9 80.7 L284.3 78.6 L284.8 76.5 L285.3 74.5 L285.8 72.7 L286.2 71 L286.7 69.5 L287.2 68.2 L287.6 67.2 L288.1 66.5 L288.6 66.1 L289.1 66 L289.6 66.2 L290 66.7 L290.5 67.5 L291 68.6 L291.4 69.9 L291.9 71.5 L292.4 73.3 L292.9 75.2 L293.4 77.2 L293.8 79.2 L294.3 81.3 L294.8 83.4 L295.2 85.4 L295.7 87.2 L296.2 88.9 L296.7 90.4 L297.1 91.7 L297.6 92.7 L298.1 93.4 L298.6 93.9 L299.1 94 L299.5 93.8 L300 93.3"/></svg><span class="lh-card-body"><h3>Polarization &amp; Malus's Law</h3><p>Chain polarizing filters and watch light dim by cos²θ — even reappearing through three crossed filters.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="diffraction_grating_simulator.html" data-file="diffraction_grating_simulator.html" data-s="diffraction grating  add slits one by one and watch the double-slit&#x27;s soft fringes sharpen into the razor-thin lines of a spectrometer."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-ink" d="M96 14 L96 146"/><path class="ill-ink" d="M90 20 h12 M90 27 h12 M90 34 h12 M90 41 h12 M90 48 h12 M90 55 h12 M90 62 h12 M90 69 h12 M90 76 h12 M90 83 h12 M90 90 h12 M90 97 h12 M90 104 h12 M90 111 h12 M90 118 h12 M90 125 h12 M90 132 h12 M90 139 h12"/><path class="ill-acc" d="M20 80 L96 80"/><path class="ill-ink" d="M270 10 L270 150"/><path class="ill-acc" d="M96 80 L270 80"/><circle class="ill-dot-acc" cx="270" cy="80" r="5"/><path class="ill-main" d="M96 80 L270 48"/><circle class="ill-dot" cx="270" cy="48" r="5"/><path class="ill-main" d="M96 80 L270 112"/><circle class="ill-dot" cx="270" cy="112" r="5"/><path class="ill-thin" d="M96 80 L270 16"/><circle class="ill-dot" cx="270" cy="16" r="5"/><path class="ill-thin" d="M96 80 L270 144"/><circle class="ill-dot" cx="270" cy="144" r="5"/></svg><span class="lh-card-body"><h3>Diffraction Grating</h3><p>Add slits one by one and watch the double-slit's soft fringes sharpen into the razor-thin lines of a spectrometer.</p><span class="lh-go">Open experiment</span></span></a><a class="lh-card" href="thin_film_simulator.html" data-file="thin_film_simulator.html" data-s="thin-film interference  tune a soap film&#x27;s thickness and watch colours cancel and reinforce — then flip to a lens coating and null the reflection."><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><rect class="ill-main-soft" x="20" y="72" width="280" height="26" rx="0"/><path class="ill-main" d="M20 72 L300 72"/><path class="ill-main" d="M20 98 L300 98"/><rect x="196" y="104" width="16" height="10" fill="#D93F3F" opacity=".75"/><rect x="212" y="104" width="16" height="10" fill="#EB8A2F" opacity=".75"/><rect x="228" y="104" width="16" height="10" fill="#E9C23B" opacity=".75"/><rect x="244" y="104" width="16" height="10" fill="#3FA45B" opacity=".75"/><rect x="260" y="104" width="16" height="10" fill="#2F7FD8" opacity=".75"/><rect x="276" y="104" width="16" height="10" fill="#7357D8" opacity=".75"/><path class="ill-acc" d="M40 12 L75.2 42.1"/><path class="ill-acc-fill" d="M82 48 L71.9 45.9 L78.4 38.4 Z"/><path class="ill-acc" d="M78.5 45 L110 72"/><path class="ill-acc" d="M110 72 L173.2 17.9"/><path class="ill-acc-fill" d="M180 12 L176.4 21.6 L169.9 14.1 Z"/><path class="ill-thin" d="M110 72 L130 98"/><path class="ill-thin" d="M130 98 L150 72"/><path class="ill-main" d="M150 72 L213.2 17.9"/><path class="ill-main-fill" d="M220 12 L216.4 21.6 L209.9 14.1 Z"/></svg><span class="lh-card-body"><h3>Thin-Film Interference</h3><p>Tune a soap film's thickness and watch colours cancel and reinforce — then flip to a lens coating and null the reflection.</p><span class="lh-go">Open experiment</span></span></a></div>
+</div></section>
+
+<section class="lh-band" aria-labelledby="h-more"><div class="wrap">
+  <h2 class="lh-band-h" id="h-more">More fields of physics</h2>
+  <div class="lh-fields"><a class="lh-card" href="mechanics.html"><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-ink" d="M118 24 L202 24"/><path class="ill-dash" d="M101.8 110.2 A104 104 0 0 0 218.2 110.2"/><path class="ill-ink-thin" d="M160 24 L160 136"/><path class="ill-acc" d="M160 54 A30 30 0 0 0 175.9 49.4"/><path class="ill-main" d="M160 24 L215.1 112.2"/><circle class="ill-solid" cx="160" cy="24" r="3.5"/><circle class="ill-dot-acc" cx="215.1" cy="112.2" r="11"/></svg><span class="lh-card-body"><h3>Mechanics</h3><p>Motion, forces, momentum, oscillations and gravity.</p><span class="lh-go">24 experiments</span></span></a><a class="lh-card" href="thermal.html"><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-axis" d="M40 140 L296 140"/><path class="ill-axis" d="M40 140 L40 12"/><path class="ill-axis-head" d="M298 140 l-8 -4 v8 Z M40 10 l-4 8 h8 Z"/><text class="ill-text-sm" x="290" y="152" text-anchor="middle" dominant-baseline="central">V</text><text class="ill-text-sm" x="28" y="18" text-anchor="middle" dominant-baseline="central">P</text><path class="ill-main-soft" d="M76 30 Q 104 58 176 58 Q 226 82 276 118 Q 200 108 148 104 Q 100 82 76 30 Z"/><path class="ill-acc" d="M76 30 Q 104 58 176 58"/><path class="ill-main" d="M176 58 Q 226 82 276 118"/><path class="ill-thin" d="M276 118 Q 200 108 148 104"/><path class="ill-main" d="M148 104 Q 100 82 76 30"/><circle class="ill-dot" cx="76" cy="30" r="4"/><circle class="ill-dot" cx="176" cy="58" r="4"/><circle class="ill-dot" cx="276" cy="118" r="4"/><circle class="ill-dot" cx="148" cy="104" r="4"/><text class="ill-text-sm" x="150" y="34" text-anchor="middle" dominant-baseline="central">hot</text><text class="ill-text-sm" x="214" y="128" text-anchor="middle" dominant-baseline="central">cold</text></svg><span class="lh-card-body"><h3>Thermal Physics</h3><p>Heat, temperature, engines and the motion of countless particles.</p><span class="lh-go">9 experiments</span></span></a><a class="lh-card" href="electromagnetism.html"><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-thin" d="M114 72 C 140 -3.200000000000003, 180 -3.200000000000003, 206 72"/><path class="ill-thin" d="M114 76 C 140 38.4, 180 38.4, 206 76"/><path class="ill-thin" d="M114 84 C 140 121.6, 180 121.6, 206 84"/><path class="ill-thin" d="M114 88 C 140 163.2, 180 163.2, 206 88"/><path class="ill-thin" d="M114 80 L206 80"/><path class="ill-ink-thin" d="M87 72.5 L48 50"/><path class="ill-ink-thin" d="M85 80 L40 80"/><path class="ill-ink-thin" d="M87 87.5 L48 110"/><path class="ill-ink-thin" d="M233 87.5 L272 110"/><path class="ill-ink-thin" d="M235 80 L280 80"/><path class="ill-ink-thin" d="M233 72.5 L272 50"/><circle class="ill-acc-fill" cx="100" cy="80" r="14"/><path class="ill-on-dark" d="M94.5 80 h11 M100 74.5 v11"/><circle class="ill-main-fill" cx="220" cy="80" r="14"/><path class="ill-on-dark" d="M214.5 80 h11"/></svg><span class="lh-card-body"><h3>Electricity &amp; Magnetism</h3><p>Charges, fields, circuits, induction and electromagnetic waves.</p><span class="lh-go">11 experiments</span></span></a><a class="lh-card" href="modern.html"><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><circle class="ill-thin" cx="130" cy="80" r="24"/><circle class="ill-thin" cx="130" cy="80" r="42"/><circle class="ill-thin" cx="130" cy="80" r="62"/><circle class="ill-acc-fill" cx="130" cy="80" r="11"/><path class="ill-ink-thin" d="M188.3 58.8 Q 192 30 162.2 53"/><circle class="ill-hole" cx="188.3" cy="58.8" r="5"/><circle class="ill-dot" cx="162.2" cy="53" r="6"/><path class="ill-acc" d="M200 62 L201.9 64.4 L203.5 65.8 L204.6 65.8 L205.3 64.1 L205.7 61.4 L205.9 58.3 L206.4 55.8 L207.2 54.7 L208.6 55.2 L210.3 57 L212.2 59.5 L213.9 61.6 L215.4 62.6 L216.4 62 L217 59.9 L217.3 57 L217.6 54 L218.1 51.9 L219.1 51.3 L220.6 52.3 L222.4 54.4 L224.3 56.9 L226 58.7 L227.3 59.2 L228.2 58.1 L228.6 55.6 L228.9 52.6 L229.3 49.8 L229.9 48.2 L231.1 48.1 L232.7 49.6 L234.6 51.9 L236.4 54.3 L238 55.7 L239.2 55.7 L239.9 54.1 L240.2 51.3 L240.5 48.2 L241 45.7 L241.8 44.6 L243.1 45.1 L244.8 46.9 L246.7 49.4 L248.5 51.5 L250 52.5 L251 51.9 L251.5 49.9 L251.8 46.9 L252.1 43.9 L252.7 41.8 L253.7 41.2 L255.2 42.2 L257 44.4 L258.9 46.8 L260.6 48.7 L261.9 49.2 L262.7 48 L263.2 45.6 L263.4 42.5 L263.8 39.7 L264.5 38.1 L265.7 38 L267.3 39.5 L269.1 41.8 L271 44.2 L272.6 45.6 L273.7 45.6 L274.4 44 L274.8 41.2 L275.1 38.1 L275.5 35.6 L276.4 34.5 L277.7 35 L279.4 36.9 L281.3 39.3 L283.1 41.5 L284.5 42.5 L285.5 41.9 L286.1 39.8 L286.4 36.8"/><path class="ill-acc" d="M285.4 37.1 L287.4 36.5"/><path class="ill-acc-fill" d="M296 34 L288.7 41.3 L286 31.8 Z"/></svg><span class="lh-card-body"><h3>Modern Physics</h3><p>Quanta of light, the structure of the atom, relativity and decay.</p><span class="lh-go">6 experiments</span></span></a><a class="lh-card" href="fluids.html"><svg class="lh-ill" viewBox="0 0 320 160" aria-hidden="true" focusable="false"><path class="ill-main-soft" d="M24 56 L28 56 L32 56 L36 56 L40 56 L44 56 L48 56 L52 56 L56 56 L60 56 L64 56.1 L68 56.1 L72 56.2 L76 56.3 L80 56.4 L84 56.6 L88 56.9 L92 57.2 L96 57.7 L100 58.3 L104 59.1 L108 60.1 L112 61.2 L116 62.6 L120 64.1 L124 65.8 L128 67.6 L132 69.5 L136 71.3 L140 73.1 L144 74.7 L148 76.1 L152 77.1 L156 77.8 L160 78 L164 77.8 L168 77.1 L172 76.1 L176 74.7 L180 73.1 L184 71.3 L188 69.5 L192 67.6 L196 65.8 L200 64.1 L204 62.6 L208 61.2 L212 60.1 L216 59.1 L220 58.3 L224 57.7 L228 57.2 L232 56.9 L236 56.6 L240 56.4 L244 56.3 L248 56.2 L252 56.1 L256 56.1 L260 56 L264 56 L268 56 L272 56 L276 56 L280 56 L284 56 L288 56 L292 56 L296 56 L296 124 L292 124 L288 124 L284 124 L280 124 L276 124 L272 124 L268 124 L264 124 L260 124 L256 123.9 L252 123.9 L248 123.8 L244 123.7 L240 123.6 L236 123.4 L232 123.1 L228 122.8 L224 122.3 L220 121.7 L216 120.9 L212 119.9 L208 118.8 L204 117.4 L200 115.9 L196 114.2 L192 112.4 L188 110.5 L184 108.7 L180 106.9 L176 105.3 L172 103.9 L168 102.9 L164 102.2 L160 102 L156 102.2 L152 102.9 L148 103.9 L144 105.3 L140 106.9 L136 108.7 L132 110.5 L128 112.4 L124 114.2 L120 115.9 L116 117.4 L112 118.8 L108 119.9 L104 120.9 L100 121.7 L96 122.3 L92 122.8 L88 123.1 L84 123.4 L80 123.6 L76 123.7 L72 123.8 L68 123.9 L64 123.9 L60 124 L56 124 L52 124 L48 124 L44 124 L40 124 L36 124 L32 124 L28 124 L24 124 Z"/><path class="ill-main" d="M24 56 L26.3 56 L28.5 56 L30.8 56 L33.1 56 L35.3 56 L37.6 56 L39.9 56 L42.1 56 L44.4 56 L46.7 56 L48.9 56 L51.2 56 L53.5 56 L55.7 56 L58 56 L60.3 56 L62.5 56.1 L64.8 56.1 L67.1 56.1 L69.3 56.1 L71.6 56.2 L73.9 56.2 L76.1 56.3 L78.4 56.3 L80.7 56.4 L82.9 56.5 L85.2 56.7 L87.5 56.8 L89.7 57 L92 57.2 L94.3 57.5 L96.5 57.8 L98.8 58.1 L101.1 58.5 L103.3 59 L105.6 59.5 L107.9 60 L110.1 60.6 L112.4 61.3 L114.7 62.1 L116.9 62.9 L119.2 63.8 L121.5 64.7 L123.7 65.7 L126 66.7 L128.3 67.7 L130.5 68.8 L132.8 69.9 L135.1 70.9 L137.3 72 L139.6 73 L141.9 73.9 L144.1 74.8 L146.4 75.6 L148.7 76.3 L150.9 76.9 L153.2 77.4 L155.5 77.7 L157.7 77.9 L160 78 L162.3 77.9 L164.5 77.7 L166.8 77.4 L169.1 76.9 L171.3 76.3 L173.6 75.6 L175.9 74.8 L178.1 73.9 L180.4 73 L182.7 72 L184.9 70.9 L187.2 69.9 L189.5 68.8 L191.7 67.7 L194 66.7 L196.3 65.7 L198.5 64.7 L200.8 63.8 L203.1 62.9 L205.3 62.1 L207.6 61.3 L209.9 60.6 L212.1 60 L214.4 59.5 L216.7 59 L218.9 58.5 L221.2 58.1 L223.5 57.8 L225.7 57.5 L228 57.2 L230.3 57 L232.5 56.8 L234.8 56.7 L237.1 56.5 L239.3 56.4 L241.6 56.3 L243.9 56.3 L246.1 56.2 L248.4 56.2 L250.7 56.1 L252.9 56.1 L255.2 56.1 L257.5 56.1 L259.7 56 L262 56 L264.3 56 L266.5 56 L268.8 56 L271.1 56 L273.3 56 L275.6 56 L277.9 56 L280.1 56 L282.4 56 L284.7 56 L286.9 56 L289.2 56 L291.5 56 L293.7 56 L296 56"/><path class="ill-main" d="M24 124 L26.3 124 L28.5 124 L30.8 124 L33.1 124 L35.3 124 L37.6 124 L39.9 124 L42.1 124 L44.4 124 L46.7 124 L48.9 124 L51.2 124 L53.5 124 L55.7 124 L58 124 L60.3 124 L62.5 123.9 L64.8 123.9 L67.1 123.9 L69.3 123.9 L71.6 123.8 L73.9 123.8 L76.1 123.7 L78.4 123.7 L80.7 123.6 L82.9 123.5 L85.2 123.3 L87.5 123.2 L89.7 123 L92 122.8 L94.3 122.5 L96.5 122.2 L98.8 121.9 L101.1 121.5 L103.3 121 L105.6 120.5 L107.9 120 L110.1 119.4 L112.4 118.7 L114.7 117.9 L116.9 117.1 L119.2 116.2 L121.5 115.3 L123.7 114.3 L126 113.3 L128.3 112.3 L130.5 111.2 L132.8 110.1 L135.1 109.1 L137.3 108 L139.6 107 L141.9 106.1 L144.1 105.2 L146.4 104.4 L148.7 103.7 L150.9 103.1 L153.2 102.6 L155.5 102.3 L157.7 102.1 L160 102 L162.3 102.1 L164.5 102.3 L166.8 102.6 L169.1 103.1 L171.3 103.7 L173.6 104.4 L175.9 105.2 L178.1 106.1 L180.4 107 L182.7 108 L184.9 109.1 L187.2 110.1 L189.5 111.2 L191.7 112.3 L194 113.3 L196.3 114.3 L198.5 115.3 L200.8 116.2 L203.1 117.1 L205.3 117.9 L207.6 118.7 L209.9 119.4 L212.1 120 L214.4 120.5 L216.7 121 L218.9 121.5 L221.2 121.9 L223.5 122.2 L225.7 122.5 L228 122.8 L230.3 123 L232.5 123.2 L234.8 123.3 L237.1 123.5 L239.3 123.6 L241.6 123.7 L243.9 123.7 L246.1 123.8 L248.4 123.8 L250.7 123.9 L252.9 123.9 L255.2 123.9 L257.5 123.9 L259.7 124 L262 124 L264.3 124 L266.5 124 L268.8 124 L271.1 124 L273.3 124 L275.6 124 L277.9 124 L280.1 124 L282.4 124 L284.7 124 L286.9 124 L289.2 124 L291.5 124 L293.7 124 L296 124"/><path class="ill-ink" d="M64 16.1 L64 56.1"/><path class="ill-ink" d="M76 16.1 L76 56.1"/><rect class="ill-main-fill" x="65" y="26.1" width="10" height="30" rx="0"/><path class="ill-ink" d="M154 38 L154 78"/><path class="ill-ink" d="M166 38 L166 78"/><rect class="ill-main-fill" x="155" y="66" width="10" height="12" rx="0"/><path class="ill-ink" d="M244 16.1 L244 56.1"/><path class="ill-ink" d="M256 16.1 L256 56.1"/><rect class="ill-main-fill" x="245" y="26.1" width="10" height="30" rx="0"/><path class="ill-acc" d="M40 90 L70 90"/><path class="ill-acc-fill" d="M78 90 L70 94.4 L70 85.6 Z"/><path class="ill-acc" d="M134 90 L184 90"/><path class="ill-acc-fill" d="M192 90 L184 94.4 L184 85.6 Z"/><path class="ill-acc" d="M240 90 L270 90"/><path class="ill-acc-fill" d="M278 90 L270 94.4 L270 85.6 Z"/></svg><span class="lh-card-body"><h3>Fluids</h3><p>Pressure, buoyancy, flow and the stickiness of liquids.</p><span class="lh-go">7 experiments</span></span></a></div>
+</div></section>
+</main>
+
+<footer class="lh-foot">
+  <div class="wrap">
+    <div class="lh-foot-cols">
+      <div class="lh-foot-about">
+        <b><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg>Physica</b>
+        <p>Part of <a href="https://knovay.com/">Knovay</a>, an independent studio building free, interactive tools for learning math and science.</p>
+      </div>
+      <div>
+        <h2>Knovay labs</h2>
+        <ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/">UIL Practice</a></li><li><a href="https://knovay.com/games/">Math Games</a></li></ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="https://knovay.com/">Knovay home</a></li>
+          <li><a href="https://knovay.com/dashboard.html">Visit stats</a></li>
+          <li><a href="https://knovay.com/privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lh-legal">&copy; 2026 Knovay. Free to use for learning and teaching.</div>
+  </div>
+</footer>
+
+<script>
+/* Mark the experiments saved as favorites on this device. */
+(function(){
+  try {
+    var saved = JSON.parse(localStorage.getItem('physica.favorites') || '[]');
+    if (!Array.isArray(saved) || !saved.length) return;
+    document.querySelectorAll('.lh-card[data-file]').forEach(function(c){
+      if (saved.indexOf(c.getAttribute('data-file')) < 0) return;
+      var go = c.querySelector('.lh-go'); if (go) go.insertAdjacentHTML('beforeend', '<span class="lh-saved">&#9733; Saved</span>');
+    });
+  } catch (e) {}
+})();
+</script>
 <script type="module" src="physica-app.js"></script>
 </body>
 </html>

@@ -44,6 +44,7 @@ try {
     var file = (location.pathname.replace(/\/+$/,'').split('/').pop()) || 'index.html';
     if (file === 'index.html' || file === '') return;   // hub is statically light
     if (document.documentElement.hasAttribute('data-dark')) return;   // dark mode (knovay.com/settings/, or a dark device): the sims' own dark design
+    if (document.body && document.body.classList.contains('lab-home')) return;   // home and field pages: already in the Knovay family look
     var EX = {'#7cc4ff':'#1668c4','#8fd0ff':'#1f74b5','#5aa8ee':'#2f6fb0','#5a9bff':'#2f5fc0','#9bd0f5':'#3a7fb5','#3a7fd0':'#2b5fa8','#3a5fb0':'#2b4f95','#6b9bff':'#3a5fc0','#9fd0ff':'#3a7fb5','#bfe3ff':'#4a7fb0','#cfe8ff':'#4a7fb0','#bfe1ff':'#4a7fb0','#eaf4ff':'#5a7f9c','#eef4fb':'#5a6472','#e6eef2':'#5a6472','#eef8fb':'#5a6472','#eafcff':'#5a7f8c','#ff8a5b':'#d65426','#ff7a59':'#cf4a20','#ff9a4d':'#cf6a15','#ffb37a':'#c07a2e','#ffb083':'#c07a2e','#ffb347':'#b9770e','#ff9b8a':'#c25136','#ffd9a3':'#b9861f','#ffe0a3':'#b9861f','#ffc46b':'#bf861f','#ffd27a':'#bf7c0f','#62d2a2':'#128a5e','#67e8a0':'#118a54','#4fc99a':'#0f8258','#8fe7c2':'#2f9a72','#8cd2b4':'#2f9a72','#8fe0b0':'#2f9a72','#bff0d6':'#3a9a72','#8fe6f2':'#128fa6','#7fe0ee':'#0e8fa6','#9fe9ff':'#0e8fa6','#aef0fa':'#0e8fa6','#56ccde':'#0e8fa6','#b89bff':'#6c46d6','#cdb6ff':'#7a5fd0','#9a90c0':'#6a5f95','#8f86b8':'#6a5f95','#b3aacc':'#6a6f8c','#ff6b6b':'#d43b3b','#ff8a8a':'#d24a4a','#ff9b9b':'#d24a4a','#eef1fb':'#1b2430','#efeefb':'#1b2430','#f6eef0':'#3a3040','#e6d2dc':'#7a5f6a','#9aa6cc':'#59626f','#6b76a0':'#8a92a0','#9ab2cc':'#5a6b80','#9cc4cf':'#4a6b74','#d2dcf0':'#6b7480','#5a6e8c':'#5a6472','#6b86a0':'#5a6b80','#6b9a86':'#4a6b58','#5f8f9c':'#4a6b74','#c8a48c':'#8a6a52','#cca6aa':'#8a6a6e','#9a7670':'#7a5a54','#caa46a':'#8a6a3a','#c98fb0':'#8a5f74'};
     function lum(r,g,b){ return (r*299+g*587+b*114)/1000; }
     function hh(m){ var r=parseInt(m.slice(1,3),16),g=parseInt(m.slice(3,5),16),b=parseInt(m.slice(5,7),16),L=lum(r,g,b),s=Math.max(r,g,b)-Math.min(r,g,b); if(L<62)return '#ffffff'; if(L>206&&s<44)return '#1b2430'; if(L>172&&s<64)return '#5a6472'; return m; }
@@ -55,8 +56,8 @@ try {
     function skip(sel){ return sel && /pxa|kv-|#kv|\.kv/.test(sel); }
     function walk(rules){ for(var j=0;j<rules.length;j++){ var r=rules[j]; if(r.style){ if(!skip(r.selectorText)){ var c=r.style.cssText,x=tx(c); if(x!==c)r.style.cssText=x; } } if(r.cssRules)walk(r.cssRules); } }
     for(var i=0;i<document.styleSheets.length;i++){ var sh=document.styleSheets[i],rl; try{ rl=sh.cssRules; }catch(e){ continue; } if(rl)walk(rl); }
-    document.querySelectorAll('[style]').forEach(function(el){ if(el.closest && el.closest('#pxa-ov,#pxa-chip,.pxa-sw,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; var c=el.getAttribute('style'),x=tx(c); if(x!==c)el.setAttribute('style',x); });
-    document.querySelectorAll('[fill],[stroke],[stop-color]').forEach(function(el){ ['fill','stroke','stop-color'].forEach(function(a){ var v=el.getAttribute(a); if(v){ var x=tx(v); if(x!==v)el.setAttribute(a,x); } }); });
+    document.querySelectorAll('[style]').forEach(function(el){ if(el.closest && el.closest('#pxa-ov,#pxa-chip,.pxa-sw,#pxa-bar,.kv-strip,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; var c=el.getAttribute('style'),x=tx(c); if(x!==c)el.setAttribute('style',x); });
+    document.querySelectorAll('[fill],[stroke],[stop-color]').forEach(function(el){ if(el.closest && el.closest('.kv-strip,#pxa-bar,.pxa-sw,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; ['fill','stroke','stop-color'].forEach(function(a){ var v=el.getAttribute(a); if(v){ var x=tx(v); if(x!==v)el.setAttribute(a,x); } }); });
     var g=document.createElement('style'); g.textContent='html,body{background:#e7ecef !important}'; (document.head||document.documentElement).appendChild(g);
   } catch(e) {}
 })();
@@ -156,40 +157,55 @@ if (auth) {
 }
 
 /* =========================================================================
-   UI — floating chip + modal (works on every page regardless of its nav)
+   UI — the Physica bar (account, copy link, Labs menu) + sign-in modal
    ========================================================================= */
 const CSS = `
-#pxa-top{position:fixed;top:14px;right:16px;z-index:9997;display:flex;align-items:center;gap:8px}
+#pxa-bar{background:#fff;border-bottom:1px solid #D9DEE5;font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:60}
+#pxa-bar *{box-sizing:border-box}
+.pxa-bar-in{max-width:1180px;margin:0 auto;padding:0 32px;min-height:60px;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.pxa-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1C2430;font-weight:800;font-size:21px;letter-spacing:-.01em}
+.pxa-brand svg{width:32px;height:32px;display:block}
+.pxa-brand:hover span{text-decoration:underline;text-decoration-color:#6C46D6;text-decoration-thickness:2px;text-underline-offset:4px}
+.pxa-crumbs{display:flex;gap:18px;font-size:16px;font-weight:600}
+.pxa-crumbs a{color:#4A5565;text-decoration:none}
+.pxa-crumbs a:hover{color:#1C2430;text-decoration:underline}
+#pxa-top{margin-left:auto;display:flex;align-items:center;gap:8px}
+@media(max-width:700px){.pxa-bar-in{padding:0 14px;gap:8px 14px}.pxa-brand span{display:none}.pxa-crumbs{font-size:15px}}
+html[data-dark] #pxa-bar{background:#152130;border-bottom-color:#2A3748}
+html[data-dark] .pxa-brand{color:#E6EBF2}
+html[data-dark] .pxa-crumbs a{color:#B9C3D0}
+html[data-dark] .pxa-crumbs a:hover{color:#fff}
+html[data-dark] #pxa-chip,html[data-dark] .pxa-sw-btn,html[data-dark] .pxa-copy{background:#1B2A3C;color:#E6EBF2;border-color:#33445A}
+html.kv-embed #pxa-bar{display:none}
 #pxa-chip{display:flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.86);color:#1b2430;border:1px solid rgba(40,58,84,.35);
-  font:600 13px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.85)}
-#pxa-chip:hover{border-color:rgba(31,111,178,.6)}
+  background:#fff;color:#1C2430;border:1.5px solid #D9DEE5;
+  font:600 15px "Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:7px 12px 7px 8px;border-radius:6px;cursor:pointer}
+#pxa-chip:hover{border-color:#6C46D6}
 #pxa-chip .pxa-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font:700 12px Inter,sans-serif;color:#ffffff;background:linear-gradient(135deg,#1f74b5,#6c46d6);
   background-size:cover;background-position:center;overflow:hidden;flex:0 0 auto}
 .pxa-sw{position:relative}
-.pxa-sw-btn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.86);color:#1b2430;
-  border:1px solid rgba(40,58,84,.35);font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:99px;
-  cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.85)}
-.pxa-sw-btn:hover{border-color:rgba(31,111,178,.6)}
-.pxa-sw-btn svg{display:block;flex:0 0 auto}
+.pxa-sw-btn{display:flex;align-items:center;gap:8px;background:#fff;color:#1C2430;
+  border:1.5px solid #D9DEE5;font:600 15px "Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:7px 12px;border-radius:6px;
+  cursor:pointer}
+.pxa-sw-btn:hover{border-color:#6C46D6}
+.pxa-sw-btn svg{display:block;flex:0 0 auto;width:22px;height:22px}
 .pxa-sw-chev{font-size:10px;color:#59626f;transition:transform .15s}
 .pxa-sw.open .pxa-sw-chev{transform:rotate(180deg)}
-.pxa-sw-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:188px;background:#ffffff;
-  border:1px solid rgba(40,58,84,.28);border-radius:13px;box-shadow:0 20px 50px -14px rgba(0,0,0,.78);
+.pxa-sw-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:200px;background:#ffffff;
+  border:1px solid #D9DEE5;border-radius:8px;box-shadow:0 20px 50px -14px rgba(0,0,0,.78);
   padding:6px;display:none;z-index:10000}
 .pxa-sw.open .pxa-sw-menu{display:block}
-.pxa-sw-menu a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;text-decoration:none;
-  color:#1b2430;font-size:14px;font-weight:500}
+.pxa-sw-menu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;text-decoration:none;
+  color:#1C2430;font-size:15.5px;font-weight:600}
 .pxa-sw-menu a:hover{background:rgba(40,58,84,.12)}
 .pxa-sw-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex:none;line-height:1}
 .pxa-sw-cur{font-weight:700}
-.pxa-sw-tick{margin-left:auto;color:#1668c4;font-size:13px}
-.pxa-copy{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.86);color:#1b2430;
-  border:1px solid rgba(40,58,84,.35);font:600 13px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:99px;
-  cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.85)}
-.pxa-copy:hover{border-color:rgba(31,111,178,.6)}
+.pxa-sw-tick{margin-left:auto;color:#6C46D6;font-size:13px}
+.pxa-copy{display:flex;align-items:center;gap:7px;background:#fff;color:#1C2430;
+  border:1.5px solid #D9DEE5;font:600 15px "Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:7px 12px;border-radius:6px;
+  cursor:pointer}
+.pxa-copy:hover{border-color:#6C46D6}
 .pxa-copy svg{display:block;flex:0 0 auto}
 @media (max-width:600px){.pxa-copy span{display:none}}
 @media (max-width:520px){.pxa-sw-btn span:not(.pxa-sw-chev){display:none}}
@@ -262,15 +278,15 @@ function el(tag, attrs, html) {
 function buildLabSwitcher() {
   const wrap = el('div', { id: 'pxa-sw', class: 'pxa-sw' },
     '<button type="button" class="pxa-sw-btn" aria-haspopup="true" aria-expanded="false" aria-label="Switch labs">'
-    + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M7 16.5 L12 7.5 L17 16.5" stroke="#1668c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+    + '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg>'
     + '<span>Physica</span><span class="pxa-sw-chev">▾</span></button>'
     + '<div class="pxa-sw-menu" role="menu">'
     + '<a role="menuitem" href="https://knovay.com/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg></span> Knovay home</a>'
-    + '<a role="menuitem" href="https://geoproof.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(31,111,178,.16);color:#1668c4">△</span> GeoProof</a>'
-    + '<a role="menuitem" class="pxa-sw-cur" aria-current="page" href="https://physica.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(108,70,214,.16);color:#6c46d6">⚛</span> Physica <span class="pxa-sw-tick">✓</span></a>'
-    + '<a role="menuitem" href="https://calculo.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(14,156,116,.16);color:#0e9c74">∫</span> Calculo</a>'
-    + '<a role="menuitem" href="https://uil.knovay.com/"><span class="pxa-sw-ic" style="background:rgba(247,198,0,.28);color:#8a6500">✎</span> UIL Practice</a>'
-    + '<a role="menuitem" href="https://knovay.com/games/"><span class="pxa-sw-ic" style="background:rgba(233,138,138,.22);color:#a63d3d">⚄</span> Math Games</a>'
+    + '<a role="menuitem" href="https://geoproof.knovay.com/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#1F6FB2"/><path d="M16 48 L48 48 L16 16 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="16" y="39" width="9" height="9" fill="#F2B632"/><path d="M16 48 L48 48 L16 16 Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></span> GeoProof</a>'
+    + '<a role="menuitem" class="pxa-sw-cur" aria-current="page" href="https://physica.knovay.com/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg></span> Physica <span class="pxa-sw-tick">✓</span></a>'
+    + '<a role="menuitem" href="https://calculo.knovay.com/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#0E8A67"/><path d="M10 47 C22 47 26 19 54 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M13.3 46.8 L38.7 16.1" stroke="#F2B632" stroke-width="3.4" stroke-linecap="round"/><circle cx="26" cy="31.75" r="5.4" fill="#F2B632" stroke="#0E8A67" stroke-width="2"/></svg></span> Calculo</a>'
+    + '<a role="menuitem" href="https://uil.knovay.com/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><g transform="scale(2)"><rect width="32" height="32" rx="7" fill="#f7c600"/><path d="M8.5 23.5 L20.5 11.5 L23.5 14.5 L11.5 26.5 L7.5 27.5 Z" fill="#141518"/><path d="M21.8 10.2 L23.3 8.7 L26.3 11.7 L24.8 13.2 Z" fill="#d1121f"/></g></svg></span> UIL Practice</a>'
+    + '<a role="menuitem" href="https://knovay.com/games/"><span class="pxa-sw-ic" style="background:transparent"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block"><rect width="64" height="64" rx="14" fill="#A63D3D"/><rect x="14" y="14" width="16" height="16" rx="3.5" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="3.5" fill="#F2B632"/><rect x="14" y="34" width="16" height="16" rx="3.5" fill="#fff"/><rect x="34" y="34" width="16" height="16" rx="3.5" fill="#fff"/></svg></span> Math Games</a>'
     + '<a role="menuitem" href="https://knovay.com/settings/"><span class="pxa-sw-ic" style="background:rgba(74,85,101,.14);color:#4a5565"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" style="display:block"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M10.23 4.61 L10.43 1.52 L13.57 1.52 L13.77 4.61 L15.97 5.52 L18.31 3.48 L20.52 5.69 L18.48 8.03 L19.39 10.23 L22.48 10.43 L22.48 13.57 L19.39 13.77 L18.48 15.97 L20.52 18.31 L18.31 20.52 L15.97 18.48 L13.77 19.39 L13.57 22.48 L10.43 22.48 L10.23 19.39 L8.03 18.48 L5.69 20.52 L3.48 18.31 L5.52 15.97 L4.61 13.77 L1.52 13.57 L1.52 10.43 L4.61 10.23 L5.52 8.03 L3.48 5.69 L5.69 3.48 L8.03 5.52 Z M15.7 12 A3.7 3.7 0 1 0 8.3 12 A3.7 3.7 0 1 0 15.7 12 Z"/></svg></span> Settings</a>'
     + '</div>');
   const btn = wrap.querySelector('.pxa-sw-btn');
@@ -355,6 +371,20 @@ function buildUI() {
   if (document.getElementById('pxa-chip')) return;
   document.head.appendChild(el('style', null, CSS));
 
+  const bar = el('div', { id: 'pxa-bar' },
+    '<div class="pxa-bar-in"><a class="pxa-brand" href="index.html" aria-label="Physica home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg><span>Physica</span></a>'
+    + '<nav class="pxa-crumbs" aria-label="Physica"></nav></div>');
+  const crumbs = bar.querySelector('.pxa-crumbs');
+  // a simulator's own top row (brand + back links) moves into the bar
+  const oldNav = document.querySelector('body > nav.nav');
+  if (oldNav && !document.body.classList.contains('lab-home')) {
+    oldNav.querySelectorAll('.links a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h === 'index.html' || h === './' || h === '/') return;
+      crumbs.appendChild(a.cloneNode(true));
+    });
+    oldNav.style.display = 'none';
+  }
   const top = el('div', { id: 'pxa-top' });
   const hasControls = document.querySelector('input[type=range], input[type=number], select');
   if (hasControls) top.appendChild(buildCopyLink());                        // simulators only
@@ -363,7 +393,9 @@ function buildUI() {
   chip = el('button', { id: 'pxa-chip', 'aria-label': 'Account' });
   chip.addEventListener('click', openModal);
   top.appendChild(chip);
-  document.body.appendChild(top);
+  bar.querySelector('.pxa-bar-in').appendChild(top);
+  const strip = document.querySelector('body > .kv-strip');
+  if (strip) strip.insertAdjacentElement('afterend', bar); else document.body.insertBefore(bar, document.body.firstChild);
 
   if (hasControls) {
     if (document.readyState === 'complete') setTimeout(applyStateFromURL, 90);
