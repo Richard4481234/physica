@@ -175,7 +175,7 @@
     <div class="ctrl">
       <div class="row"><span class="name">Speed</span>
         <span class="val"><input id="vNum" class="num" type="number" min="0.2" max="1.6" step="0.02" value="0.80" aria-label="Speed, exact value in ×v_c"><em>×v_c</em></span></div>
-      <input id="vfac" type="range" min="0.2" max="1.6" step="0.02" value="0.80" aria-label="Speed, ×v_c" data-unit="×v_c">
+      <input id="vfac" type="range" min="0.2" max="1.6" step="0.02" value="0.80" aria-label="Speed, times the circular-orbit speed" data-unit="times the circular-orbit speed">
     </div>
     <div class="ctrl">
       <div class="row"><span class="name">Launch angle</span>
@@ -331,7 +331,10 @@ function refreshStats(){
   const tag=el.bound?'<span class="ok">bound orbit</span>':'<span class="warn">unbound — escapes</span>';
   els.ledger.innerHTML='orbit &nbsp;<b>'+el.type+'</b> — '+tag+'<br>'+
     'periapsis &nbsp;<b>'+el.peri.toFixed(0)+'</b> u &nbsp;·&nbsp; apoapsis &nbsp;<b>'+apos+'</b> u'+
-    ' &nbsp;·&nbsp; e = <b>'+el.e.toFixed(3)+'</b>';
+    ' &nbsp;·&nbsp; e = <b>'+el.e.toFixed(3)+'</b>'+
+    // Gravity is softened within a few units of the centre so the integrator never divides by zero; an orbit that
+    // dives that close no longer follows the Kepler elements above (Knovay 2.0 M1.5 verification).
+    (el.peri<4*SOFT?'<br><span class="warn">passes within '+el.peri.toFixed(1)+' u of the centre: gravity is smoothed there, so the drawn path only approximates this ideal orbit</span>':'');
 }
 
 // ── physics: velocity Verlet ──
