@@ -2,36 +2,36 @@
    Signed out: the site behaves exactly as before (favorites & notes in this browser only).
    Signed in: favorites & notes live in the account and sync across every device. */
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-import {
-  getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
+/* Firebase loads in the background (Knovay 2.0, M1.5). It used to be imported statically, so if gstatic.com
+   was blocked or unreachable (a school filter, an ad blocker, a flaky connection) this whole module failed:
+   no light theme, no Labs menu, no slider value announcements. Now everything that does not need an account
+   runs immediately, and accounts, sync and the visit counter start only once the SDK has loaded. */
+const SDK = "https://www.gstatic.com/firebasejs/12.15.0/";
+let initializeApp, getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,
-  GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, increment
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-/* ---- config (apiKey is a public identifier; security is enforced by Firestore rules) ---- */
-const firebaseConfig = {
-  apiKey: "AIzaSyDqdhi8AAnjNyOR0sWkdr5_fC1_wmy4F-o",
-  authDomain: "physica-69f62.firebaseapp.com",
-  projectId: "physica-69f62",
-  storageBucket: "physica-69f62.firebasestorage.app",
-  messagingSenderId: "335856818743",
-  appId: "1:335856818743:web:6979546a0e3cbb60aabdb2"
-};
+  GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail,
+  getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, increment;
 
 const KF = 'physica.favorites', KN = 'physica.notes';
-let app, auth, db;
-try {
-  app  = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db   = getFirestore(app);
-  setPersistence(auth, browserLocalPersistence).catch(function(){});
-} catch (e) {
-  console.warn('[physica] Firebase failed to init:', e && (e.message || e));
-}
+let app, auth, db, fbState = 'loading';   // 'loading' | 'ready' | 'failed'
+const firebaseReady = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')])
+  .then(function (m) {
+    ({ initializeApp } = m[0]);
+    ({ getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword,
+       signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } = m[1]);
+    ({ getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, increment } = m[2]);
+    app  = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db   = getFirestore(app);
+    setPersistence(auth, browserLocalPersistence).catch(function(){});
+    fbState = 'ready';
+    return true;
+  })
+  .catch(function (e) {
+    fbState = 'failed';
+    console.warn('[physica] Firebase unavailable; favorites and notes stay in this browser:', e && (e.message || e));
+    return false;
+  });
 
 /* =========================================================================
    LIGHT THEME — recolor each sim page's dark palette to light.
@@ -45,7 +45,7 @@ try {
     if (file === 'index.html' || file === '') return;   // hub is statically light
     if (document.documentElement.hasAttribute('data-dark')) return;   // dark mode (knovay.com/settings/, or a dark device): the sims' own dark design
     if (document.body && document.body.classList.contains('lab-home')) return;   // home and field pages: already in the Knovay family look
-    var EX = {'#7cc4ff':'#1668c4','#8fd0ff':'#1f74b5','#5aa8ee':'#2f6fb0','#5a9bff':'#2f5fc0','#9bd0f5':'#3a7fb5','#3a7fd0':'#2b5fa8','#3a5fb0':'#2b4f95','#6b9bff':'#3a5fc0','#9fd0ff':'#3a7fb5','#bfe3ff':'#4a7fb0','#cfe8ff':'#4a7fb0','#bfe1ff':'#4a7fb0','#eaf4ff':'#5a7f9c','#eef4fb':'#5a6472','#e6eef2':'#5a6472','#eef8fb':'#5a6472','#eafcff':'#5a7f8c','#ff8a5b':'#d65426','#ff7a59':'#cf4a20','#ff9a4d':'#cf6a15','#ffb37a':'#c07a2e','#ffb083':'#c07a2e','#ffb347':'#b9770e','#ff9b8a':'#c25136','#ffd9a3':'#b9861f','#ffe0a3':'#b9861f','#ffc46b':'#bf861f','#ffd27a':'#bf7c0f','#62d2a2':'#128a5e','#67e8a0':'#118a54','#4fc99a':'#0f8258','#8fe7c2':'#2f9a72','#8cd2b4':'#2f9a72','#8fe0b0':'#2f9a72','#bff0d6':'#3a9a72','#8fe6f2':'#128fa6','#7fe0ee':'#0e8fa6','#9fe9ff':'#0e8fa6','#aef0fa':'#0e8fa6','#56ccde':'#0e8fa6','#b89bff':'#6c46d6','#cdb6ff':'#7a5fd0','#9a90c0':'#6a5f95','#8f86b8':'#6a5f95','#b3aacc':'#6a6f8c','#ff6b6b':'#d43b3b','#ff8a8a':'#d24a4a','#ff9b9b':'#d24a4a','#eef1fb':'#1b2430','#efeefb':'#1b2430','#f6eef0':'#3a3040','#e6d2dc':'#7a5f6a','#9aa6cc':'#59626f','#6b76a0':'#8a92a0','#9ab2cc':'#5a6b80','#9cc4cf':'#4a6b74','#d2dcf0':'#6b7480','#5a6e8c':'#5a6472','#6b86a0':'#5a6b80','#6b9a86':'#4a6b58','#5f8f9c':'#4a6b74','#c8a48c':'#8a6a52','#cca6aa':'#8a6a6e','#9a7670':'#7a5a54','#caa46a':'#8a6a3a','#c98fb0':'#8a5f74'};
+    var EX = {'#7cc4ff':'#1560b8','#8fd0ff':'#1f74b5','#5aa8ee':'#2f6fb0','#5a9bff':'#2f5fc0','#9bd0f5':'#3a7fb5','#3a7fd0':'#2b5fa8','#3a5fb0':'#2b4f95','#6b9bff':'#3a5fc0','#9fd0ff':'#3a7fb5','#bfe3ff':'#4a7fb0','#cfe8ff':'#4a7fb0','#bfe1ff':'#4a7fb0','#eaf4ff':'#5a7f9c','#eef4fb':'#5a6472','#e6eef2':'#5a6472','#eef8fb':'#5a6472','#eafcff':'#5a7f8c','#ff8a5b':'#d65426','#ff7a59':'#cf4a20','#ff9a4d':'#cf6a15','#ffb37a':'#c07a2e','#ffb083':'#c07a2e','#ffb347':'#b9770e','#ff9b8a':'#c25136','#ffd9a3':'#b9861f','#ffe0a3':'#b9861f','#ffc46b':'#bf861f','#ffd27a':'#bf7c0f','#62d2a2':'#128a5e','#67e8a0':'#118a54','#4fc99a':'#0f8258','#8fe7c2':'#2f9a72','#8cd2b4':'#2f9a72','#8fe0b0':'#2f9a72','#bff0d6':'#3a9a72','#8fe6f2':'#128fa6','#7fe0ee':'#0e8fa6','#9fe9ff':'#0e8fa6','#aef0fa':'#0e8fa6','#56ccde':'#0e8fa6','#b89bff':'#6c46d6','#cdb6ff':'#7a5fd0','#9a90c0':'#6a5f95','#8f86b8':'#6a5f95','#b3aacc':'#6a6f8c','#ff6b6b':'#d43b3b','#ff8a8a':'#d24a4a','#ff9b9b':'#d24a4a','#eef1fb':'#1b2430','#efeefb':'#1b2430','#f6eef0':'#3a3040','#e6d2dc':'#7a5f6a','#9aa6cc':'#59626f','#6b76a0':'#596270','#9ab2cc':'#5a6b80','#9cc4cf':'#4a6b74','#d2dcf0':'#6b7480','#5a6e8c':'#5a6472','#6b86a0':'#5a6b80','#6b9a86':'#4a6b58','#5f8f9c':'#4a6b74','#c8a48c':'#8a6a52','#cca6aa':'#8a6a6e','#9a7670':'#7a5a54','#caa46a':'#8a6a3a','#c98fb0':'#8a5f74'};
     function lum(r,g,b){ return (r*299+g*587+b*114)/1000; }
     function hh(m){ var r=parseInt(m.slice(1,3),16),g=parseInt(m.slice(3,5),16),b=parseInt(m.slice(5,7),16),L=lum(r,g,b),s=Math.max(r,g,b)-Math.min(r,g,b); if(L<62)return '#ffffff'; if(L>206&&s<44)return '#1b2430'; if(L>172&&s<64)return '#5a6472'; return m; }
     function tx(str){ if(!str)return str;
@@ -54,9 +54,27 @@ try {
       return str;
     }
     function skip(sel){ return sel && /pxa|kv-|#kv|\.kv/.test(sel); }
-    function walk(rules){ for(var j=0;j<rules.length;j++){ var r=rules[j]; if(r.style){ if(!skip(r.selectorText)){ var c=r.style.cssText,x=tx(c); if(x!==c)r.style.cssText=x; } } if(r.cssRules)walk(r.cssRules); } }
+    /* Text contrast (Knovay 2.0, M1.5): the palette above keeps each sim's hues, but several mid-tone text colours
+       stayed too light on the light surfaces (#e2e7ea is the darkest of them). Any *text* colour (a `color`
+       declaration, or a custom property used by one) that is a mid-tone is darkened, keeping its hue, until it
+       reaches at least 4.5:1 on every light surface. White or near-white text (on coloured buttons) and dark text are left alone;
+       fills, strokes and backgrounds are never touched. */
+    var MAXL=0.10;    // relative luminance giving 4.5:1 even on the tinted chips (#cad7e1); 5.6:1 on #e2e7ea
+    function lin(c){ c/=255; return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4); }
+    function unlin(c){ c=c<=0.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-0.055; return Math.max(0,Math.min(255,Math.round(c*255))); }
+    function rgbOf(v){ var m=/^#([0-9a-f]{6})$/i.exec(v); if(m){ var h=m[1]; return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),null]; }
+      m=/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/i.exec(v); return m?[+m[1],+m[2],+m[3],m[4]==null?null:m[4]]:null; }
+    function textSafe(v){ var c=rgbOf(String(v).trim()); if(!c)return v; var R=lin(c[0]),G=lin(c[1]),B=lin(c[2]),L=0.2126*R+0.7152*G+0.0722*B;
+      if(L<=MAXL||L>=0.55)return v; var k=(MAXL-0.004)/L; var o=[unlin(R*k),unlin(G*k),unlin(B*k)];
+      return (c[3]!=null?'rgba(':'rgb(')+o.join(', ')+(c[3]!=null?', '+c[3]:'')+')'; }
+    var textVars={};
+    function collect(rules){ for(var j=0;j<rules.length;j++){ var r=rules[j]; if(r.style&&!skip(r.selectorText)){ var m=/var\((--[\w-]+)/.exec(r.style.getPropertyValue('color')||''); if(m)textVars[m[1]]=1; } if(r.cssRules)collect(r.cssRules); } }
+    function fixText(st){ var c=st.getPropertyValue('color'); if(c&&!/var\(/.test(c)){ var x=textSafe(c); if(x!==c)st.setProperty('color',x,st.getPropertyPriority('color')); }
+      for(var k in textVars){ var v=st.getPropertyValue(k); if(v){ var y=textSafe(v.trim()); if(y!==v.trim())st.setProperty(k,y); } } }
+    function walk(rules){ for(var j=0;j<rules.length;j++){ var r=rules[j]; if(r.style){ if(!skip(r.selectorText)){ var c=r.style.cssText,x=tx(c); if(x!==c)r.style.cssText=x; fixText(r.style); } } if(r.cssRules)walk(r.cssRules); } }
+    for(var i0=0;i0<document.styleSheets.length;i0++){ try{ var rl0=document.styleSheets[i0].cssRules; if(rl0)collect(rl0); }catch(e){} }
     for(var i=0;i<document.styleSheets.length;i++){ var sh=document.styleSheets[i],rl; try{ rl=sh.cssRules; }catch(e){ continue; } if(rl)walk(rl); }
-    document.querySelectorAll('[style]').forEach(function(el){ if(el.closest && el.closest('#pxa-ov,#pxa-chip,.pxa-sw,#pxa-bar,.kv-strip,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; var c=el.getAttribute('style'),x=tx(c); if(x!==c)el.setAttribute('style',x); });
+    document.querySelectorAll('[style]').forEach(function(el){ if(el.closest && el.closest('#pxa-ov,#pxa-chip,.pxa-sw,#pxa-bar,.kv-strip,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; var c=el.getAttribute('style'),x=tx(c); if(x!==c)el.setAttribute('style',x); fixText(el.style); });
     document.querySelectorAll('[fill],[stroke],[stop-color]').forEach(function(el){ if(el.closest && el.closest('.kv-strip,#pxa-bar,.pxa-sw,#kv-report-card,#kv-report-btn,#kv-report-ov'))return; ['fill','stroke','stop-color'].forEach(function(a){ var v=el.getAttribute(a); if(v){ var x=tx(v); if(x!==v)el.setAttribute(a,x); } }); });
     var g=document.createElement('style'); g.textContent='html,body{background:#e7ecef !important}'; (document.head||document.documentElement).appendChild(g);
   } catch(e) {}
@@ -145,7 +163,8 @@ async function mergeOnLogin(uid) {
 /* =========================================================================
    AUTH STATE
    ========================================================================= */
-if (auth) {
+firebaseReady.then(function (ok) {
+  if (!ok || !auth) return;
   onAuthStateChanged(auth, async function (user) {
     currentUser = user || null;
     paintChip();
@@ -154,7 +173,7 @@ if (auth) {
       subscribe(user.uid);
     } else if (unsub) { unsub(); unsub = null; }
   });
-}
+});
 
 /* =========================================================================
    UI — the Physica bar (account, copy link, Labs menu) + sign-in modal
@@ -277,7 +296,7 @@ function el(tag, attrs, html) {
    Skipped when the page already has an inline switcher (the hub's #psw). */
 function buildLabSwitcher() {
   const wrap = el('div', { id: 'pxa-sw', class: 'pxa-sw' },
-    '<button type="button" class="pxa-sw-btn" aria-haspopup="true" aria-expanded="false" aria-label="Switch labs">'
+    '<button type="button" class="pxa-sw-btn" aria-haspopup="true" aria-expanded="false" aria-label="Physica: switch labs">'
     + '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6C46D6"/><path d="M14 13 H50" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13 L43 42" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M19 40 A30 30 0 0 0 45 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".8"/><circle cx="43" cy="43" r="7.5" fill="#F2B632" stroke="#6C46D6" stroke-width="2"/></svg>'
     + '<span>Physica</span><span class="pxa-sw-chev">▾</span></button>'
     + '<div class="pxa-sw-menu" role="menu">'
@@ -356,11 +375,11 @@ function fallbackCopy(text, ok) {
   } catch (e) {}
 }
 function buildCopyLink() {
-  var b = el('button', { type: 'button', class: 'pxa-copy', 'aria-label': 'Copy a link to this setup' },
+  var b = el('button', { type: 'button', class: 'pxa-copy', 'aria-label': 'Copy link to this setup' },
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1.5 1.5M14 11a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1.5-1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy link</span>');
   b.addEventListener('click', function () {
     var url = location.origin + location.pathname + '?setup=' + encodeURIComponent(JSON.stringify(collectState()));
-    function ok() { var t = b.querySelector('span'); if (t) { var old = t.textContent; t.textContent = 'Copied ✓'; setTimeout(function () { t.textContent = old; }, 1600); } }
+    function ok() { var t = b.querySelector('span'); if (t) { var old = t.textContent; t.textContent = 'Copied ✓'; b.setAttribute('aria-label', 'Link copied'); setTimeout(function () { t.textContent = old; b.setAttribute('aria-label', 'Copy link to this setup'); }, 1600); } }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { fallbackCopy(url, ok); });
     else fallbackCopy(url, ok);
   });
@@ -390,7 +409,7 @@ function buildUI() {
   if (hasControls) top.appendChild(buildCopyLink());                        // simulators only
   if (!document.getElementById('psw')) top.appendChild(buildLabSwitcher());  // hub already has an inline switcher
 
-  chip = el('button', { id: 'pxa-chip', 'aria-label': 'Account' });
+  chip = el('button', { id: 'pxa-chip' });
   chip.addEventListener('click', openModal);
   top.appendChild(chip);
   bar.querySelector('.pxa-bar-in').appendChild(top);
@@ -410,7 +429,7 @@ function buildUI() {
   document.body.appendChild(ov);
 
   paintChip();
-  initVisitCounter();
+  firebaseReady.then(initVisitCounter);
 }
 
 /* =========================================================================
@@ -448,11 +467,13 @@ function paintChip() {
   if (currentUser) {
     const label = currentUser.displayName || (currentUser.email || 'Account').split('@')[0];
     const av = currentUser.photoURL
-      ? '<span class="pxa-av" style="background-image:url(' + currentUser.photoURL + ')"></span>'
-      : '<span class="pxa-av">' + (label[0] || '?').toUpperCase() + '</span>';
+      ? '<span class="pxa-av" aria-hidden="true" style="background-image:url(' + currentUser.photoURL + ')"></span>'
+      : '<span class="pxa-av" aria-hidden="true">' + (label[0] || '?').toUpperCase() + '</span>';
     chip.innerHTML = av + '<span>' + escapeHtml(label) + '</span>';
+    chip.setAttribute('aria-label', 'Account: ' + label);
   } else {
-    chip.innerHTML = '<span class="pxa-av">↪</span><span>Sign in</span>';
+    chip.innerHTML = '<span class="pxa-av" aria-hidden="true">↪</span><span>Sign in</span>';
+    chip.setAttribute('aria-label', 'Sign in');
   }
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -462,9 +483,12 @@ function closeModal() { if (ov) ov.classList.remove('on'); }
 
 function renderModal() {
   if (!auth) {
+    const loading = fbState === 'loading';
     modal.innerHTML = '<button id="pxa-x" aria-label="Close">&times;</button>'
-      + '<h2>Sign-in unavailable</h2><p class="pxa-sub">Accounts could not load. Please refresh and try again.</p>';
+      + (loading ? '<h2>Sign-in is still loading</h2><p class="pxa-sub">Give it a moment, then try again.</p>'
+                 : '<h2>Sign-in unavailable</h2><p class="pxa-sub">The sign-in service could not load (a network filter or blocker may be stopping it). Your favorites and notes are still saved in this browser.</p>');
     modal.querySelector('#pxa-x').addEventListener('click', closeModal);
+    if (loading) firebaseReady.then(function () { if (ov && ov.classList.contains('on')) renderModal(); });
     return;
   }
   if (currentUser) return renderAccount();
@@ -565,3 +589,16 @@ function googleSVG() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildUI);
 else buildUI();
+
+/* Accessibility (Knovay 2.0, M1.5): announce slider values together with their units.
+   Sliders carry data-unit (added by knovay/tools/a11y/label-controls.py); screen readers then hear
+   "25 meters per second" instead of a bare "25". Values set by the simulation are re-read on focus. */
+(function () {
+  function sync(el) { var u = el.getAttribute('data-unit'); if (u) el.setAttribute('aria-valuetext', el.value + ' ' + u); }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="range"][data-unit]'), function (el) {
+      sync(el); ['input', 'change', 'focus'].forEach(function (t) { el.addEventListener(t, function () { sync(el); }); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

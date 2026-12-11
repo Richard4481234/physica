@@ -92,15 +92,20 @@
     padding:10px 14px; border-radius:10px; margin:8px 0; font-size:13.5px; display:inline-block}
   .exp-body strong{color:var(--ink); font-weight:600}
   .leg{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:11.5px; color:var(--faint)}
+  .model-note{margin:10px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .model-note a{color:var(--accent)}
+  table.xd{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.5; margin:6px 0 10px}
+  table.xd th, table.xd td{border:1px solid var(--glass-line); padding:6px 9px; text-align:left; vertical-align:top}
+  table.xd th{color:var(--ink)}
+  @media (max-width:640px){ table.xd, table.xd tbody, table.xd tr, table.xd td, table.xd th{display:block; width:auto} table.xd tr:first-child{display:none} table.xd tr{margin-bottom:10px} table.xd tr{border:1px solid var(--glass-line); border-radius:8px; padding:8px 10px} table.xd td{border:0; padding:2px 0} table.xd td:first-child{color:var(--ink)} table.xd td:nth-child(2){font-weight:700} }
   .leg i{display:inline-block; width:16px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle}
 </style>
-<!--kv-strip-head-->
-<script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
+<!--kv-strip-head:standard--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
-<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) body{padding-bottom:92px}</style>
+<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) body{padding-bottom:92px}</style><!--/kv-strip-head-->
 </head>
 <body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/" aria-current="page">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li></ul></div></nav>
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/" aria-current="page">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a href="https://knovay.com/explore/"><span class="kv-l">Search all labs</span><span class="kv-s">Search</span></a></li></ul></div></nav><!--/kv-strip-->
   <nav class="nav">
     <a class="brand" href="index.html"><span class="mark">P</span> Physica</a>
     <div class="links"><a href="modern.html">← Modern</a><a href="index.html">All fields</a></div>
@@ -115,23 +120,26 @@
     <div class="panel stage">
       <canvas id="cv"></canvas>
       <div class="leg">
-        <span><i style="background:#000;border:1px solid #555"></i>shadow (event horizon)</span>
+        <span><i style="background:#000;border:1px solid #555"></i>shadow (edge ≈ 2.6 r_s, outside the horizon)</span>
         <span><i style="background:#ffe39a"></i>photon ring</span>
         <span><i style="background:#ff9a4d"></i>accretion disk</span>
         <span><i style="background:#7cc4ff"></i>lensed starfield</span>
       </div>
+      <p class="model-note"><b>Exact:</b> the numbers beside the picture, for a non-rotating black hole.
+        <b>Schematic:</b> the picture itself. Its sizes, lensing and disk are drawn to show the ideas, not computed by
+        tracing light rays. <a href="#exact-vs-drawn" id="exactLink">What is exact and what is drawn</a></p>
     </div>
     <div class="panel controls">
       <h2>Controls</h2>
       <div class="ctl">
         <label>Mass <span class="val" id="mV">10 M☉</span></label>
-        <div class="row"><input type="range" id="m" min="0" max="6" step="0.01" value="1">
-          <input type="number" id="mN" min="1" max="1000000" step="1" value="10"></div>
+        <div class="row"><input type="range" id="m" min="0" max="6" step="0.01" value="1" aria-label="Mass, solar masses" data-unit="solar masses">
+          <input type="number" id="mN" min="1" max="1000000" step="1" value="10" aria-label="Mass, exact value in solar masses"></div>
       </div>
       <div class="ctl">
         <label>Hovering clock distance <span class="val" id="rV">3.0 r_s</span></label>
-        <div class="row"><input type="range" id="r" min="1.02" max="12" step="0.02" value="3">
-          <input type="number" id="rN" min="1.02" max="12" step="0.1" value="3"></div>
+        <div class="row"><input type="range" id="r" min="1.02" max="12" step="0.02" value="3" aria-label="Hovering clock distance, Schwarzschild radii" data-unit="Schwarzschild radii">
+          <input type="number" id="rN" min="1.02" max="12" step="0.1" value="3" aria-label="Hovering clock distance, exact value in Schwarzschild radii"></div>
       </div>
       <div class="ctl">
         <label>Show</label>
@@ -142,7 +150,7 @@
         <div class="s"><span>Mass</span><span id="sM">10 M☉</span></div>
         <div class="s"><span>Schwarzschild radius r_s</span><span id="sRs">29.5 km</span></div>
         <div class="s"><span>Photon sphere (1.5 r_s)</span><span id="sPh">44.3 km</span></div>
-        <div class="s"><span>ISCO (3 r_s)</span><span id="sIs">88.5 km</span></div>
+        <div class="s"><span>ISCO (3 r_s)</span><span id="sIs">88.6 km</span></div>
         <div class="s"><span>Clock rate at r</span><span id="sTd">0.816×</span></div>
         <div class="s"><span>Redshift 1+z</span><span id="sZ">1.225</span></div>
       </div>
@@ -157,15 +165,16 @@
       A <strong>black hole</strong> sits in front of a field of distant stars. You cannot see the object itself —
       it emits no light — only its effects: a circular <strong>shadow</strong>, a brilliant <strong>photon
       ring</strong>, a swirling <strong>accretion disk</strong> of superheated gas, and the starlight behind it
-      smeared into arcs by the bending of space. (The image is a schematic, not a full ray-traced solution, but it
-      captures the real geometry.)
+      smeared into arcs by the bending of space. The picture is a schematic: it shows these features in the right
+      order and proportions to one another, but it is not a ray-traced image (see “What is exact and what is drawn”
+      below).
 
       <h3>The event horizon</h3>
       Pack enough mass into a small enough region and the escape velocity at its surface reaches the speed of
       light. The boundary from which nothing — not even light — can return is the <strong>event horizon</strong>, a
       sphere of radius given by the Schwarzschild formula:
-      <div class="eq">r_s = 2 G M / c²  ≈  2.95 km × (M / M☉)</div>
-      A black hole the mass of our Sun would be just ~3 km across; the supermassive one at the centre of our galaxy
+      <div class="eq">r_s = 2 G M / c²  ≈  2.953 km × (M / M☉)</div>
+      A black hole the mass of our Sun would have a horizon radius of about 3 km (about 6 km across); the supermassive one at the centre of our galaxy
       is millions of times heavier. Outside the horizon, light that strays close enough is forced into orbit at the
       <strong>photon sphere</strong> (1.5 r_s), and gas can only orbit stably down to the <strong>innermost stable
       circular orbit</strong> (3 r_s) before spiralling in.
@@ -182,6 +191,17 @@
       <div class="eq">dτ/dt = √(1 − r_s/r)&nbsp;&nbsp;&nbsp;&nbsp;1 + z = 1/√(1 − r_s/r)</div>
       Move the hovering clock inward and watch its rate fall toward zero at the horizon — to a faraway observer an
       infalling object appears to freeze and fade to red as its light is stretched (redshifted) without limit.
+
+      <h3 id="exact-vs-drawn">What is exact and what is drawn</h3>
+      <table class="xd">
+        <tr><th scope="col">On this page</th><th scope="col">Status</th><th scope="col">Details</th></tr>
+        <tr><td>Schwarzschild radius, photon sphere (1.5 r_s), ISCO (3 r_s)</td><td>Exact formulas</td><td>For a black hole that does not spin (Schwarzschild). r_s = 2GM/c² with GM☉ = 1.32712×10²⁰ m³/s², so r_s ≈ 2.953 km per solar mass. Real black holes spin (Kerr), and then the ISCO is smaller for gas orbiting the same way as the spin and larger for gas orbiting against it.</td></tr>
+        <tr><td>Clock rate and redshift 1 + z</td><td>Exact formulas</td><td>For a clock held at rest at radius r outside a non-rotating black hole, compared with a clock far away. An orbiting or falling clock ticks at a different rate.</td></tr>
+        <tr><td>Size of the black disk (shadow)</td><td>Schematic</td><td>Its drawn radius grows with the logarithm of the mass so every mass fits on screen; really it grows in proportion to the mass. Its edge stands for the true shadow edge at (3√3/2) r_s ≈ 2.6 r_s, which is larger than the horizon itself.</td></tr>
+        <tr><td>Orbit markers</td><td>Schematic</td><td>The horizon, photon sphere and ISCO circles are drawn at their radii on the same scale as the shadow, as if light travelled straight. Real light bends, so where they would appear differs.</td></tr>
+        <tr><td>Lensed starfield</td><td>Approximate model</td><td>Each pixel is moved by the point-mass lens equation β = θ − θ_E²/θ, a weak-field formula that is accurate far from the black hole and not close to the shadow. The Einstein radius (1.28 × the drawn shadow) is chosen for display; really it depends on the distances to the black hole and the stars. Extra images close to the shadow are not computed, and the brightening near the ring is an illustration.</td></tr>
+        <tr><td>Accretion disk, its bright left side, the arcs above and below the shadow, the moving streaks</td><td>Illustration</td><td>Drawn to show what lensing and Doppler beaming do (the far side of the disk appears above and below the shadow; gas moving toward you looks brighter). The inner edge is drawn near the ISCO, not at it, and nothing here is computed from the disk’s physics.</td></tr>
+      </table>
 
       <h3>Things to try</h3>
       Increase the <strong>mass</strong> and watch the shadow and lensing ring grow. Slide the
@@ -360,9 +380,9 @@ function ring(rPx,label){
 let last=0;
 function loop(ts){ const dt=Math.min(0.05,(ts-last)/1000||0.016)*(window.SLOWMO||1); last=ts; tAnim+=dt; draw(); requestAnimationFrame(loop); }
 
-function fmtRs(km){ return km<1e6 ? km.toLocaleString(undefined,{maximumFractionDigits:0})+' km' : (km/1.496e8).toFixed(2)+' AU'; }
+function fmtRs(km){ return km<1e6 ? km.toLocaleString(undefined,{maximumSignificantDigits:3})+' km' : (km/1.495978707e8).toLocaleString(undefined,{maximumSignificantDigits:3})+' AU'; }
 function updateStats(){
-  const M=massM(), rs=2.95*M; // km
+  const M=massM(), rs=2.95325*M; // km: r_s = 2GM/c², GM☉ = 1.32712440e20 m³/s², c = 299 792 458 m/s
   document.getElementById('mV').textContent = M<1000? M.toFixed(0)+' M☉' : M.toExponential(1)+' M☉';
   document.getElementById('sM').textContent = M<1000? M.toFixed(0)+' M☉' : M.toExponential(1)+' M☉';
   document.getElementById('sRs').textContent=fmtRs(rs);
@@ -376,6 +396,9 @@ function updateStats(){
     ? `Right at the horizon (${st.r.toFixed(2)} r_s) the clock nearly freezes and its light is redshifted toward infinity.`
     : `A clock hovering at ${st.r.toFixed(2)} r_s ticks at ${(rate*100).toFixed(0)}% of a distant clock's rate.`;
 }
+
+// "What is exact and what is drawn": open the explainer, then go to the table
+document.getElementById('exactLink').addEventListener('click',()=>{ const d=document.querySelector('details.explainer'); if(d) d.open=true; });
 
 // mass control: slider is log10(M), number is M
 (function(){

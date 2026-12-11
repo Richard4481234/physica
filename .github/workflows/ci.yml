@@ -1,0 +1,62 @@
+# CI for physica: tests this repository's pull requests together with the other Knovay sites.
+# It only reads and tests; it never deploys. GitHub Pages still publishes main through its own workflow.
+# The Knovay test suite lives in the knovay repository; it is checked out next to this one, on the branch with
+# the same name as this pull request's branch when one exists (so cross-site changes are tested together), else main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['knovay-2.0/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LAB: physica
+      OWNER: ${{ github.repository_owner }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: physica, persist-credentials: false }
+      - name: Check out the other Knovay sites next to this one
+        run: |
+          for repo in knovay geoproof physica calculo uil; do
+            [ "$repo" = "$LAB" ] && continue
+            url="https://github.com/$OWNER/$repo.git"
+            if git ls-remote --exit-code --heads "$url" "$BRANCH" >/dev/null 2>&1; then ref="$BRANCH"; else ref=main; fi
+            echo "$repo @ $ref"
+            git clone --quiet --depth 1 --branch "$ref" "$url" "$repo"
+          done
+      - name: This lab's pages carry the shared navigation unchanged (vendored copy)
+        run: node tools/check-kv-strip.js
+        working-directory: physica
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: knovay/package-lock.json }
+      - run: npm ci
+        working-directory: knovay
+      - name: Shared navigation across all labs, and every lab switcher is complete
+        run: npm run nav:check
+        working-directory: knovay
+      - name: Secret scan
+        run: node knovay/tools/scan-secrets.mjs physica
+      - name: Registry still matches the sites (pages listed in the catalogue exist)
+        run: npm run check && npm test
+        working-directory: knovay
+      - run: npx playwright install --with-deps chrome
+        working-directory: knovay
+      - name: End-to-end tests (navigation, deep links, accessibility, lab controls)
+        run: npm run test:sdk-setup && npx playwright test --reporter=line
+        working-directory: knovay
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-results, path: knovay/test-results, retention-days: 7 }
