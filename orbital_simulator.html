@@ -238,8 +238,10 @@
           F = G·M·m / r² <span class="lbl">inverse-square attraction</span><br>
           a = −G·M · r̂ / r² <span class="lbl">acceleration on the satellite</span>
         </div>
-        <p>The path is computed with a <b>velocity-Verlet</b> integrator, a symplectic method that conserves
-           energy beautifully, so orbits stay closed instead of slowly spiralling from numerical error.</p>
+        <p>The path is computed step by step with a <b>velocity-Verlet</b> integrator. It is a symplectic method: its
+           energy is not exactly constant, but the small error swings back and forth instead of building up, so orbits
+           stay closed instead of slowly spiralling from numerical error. The orbit's shape and period read out here
+           come from Kepler's formulas applied to the satellite's position and velocity when it is launched or a setting changes; they are exact for an unsoftened point mass.</p>
 
         <h4>The shape depends on speed</h4>
         <p>At a given distance there's one special speed, the <b>circular speed</b>

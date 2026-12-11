@@ -92,6 +92,12 @@
     padding:10px 14px; border-radius:10px; margin:8px 0; font-size:13.5px; display:inline-block}
   .exp-body strong{color:var(--ink); font-weight:600}
   .leg{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:11.5px; color:var(--faint)}
+  .model-note{margin:10px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .model-note a{color:var(--accent)}
+  table.xd{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.5; margin:6px 0 10px}
+  table.xd th, table.xd td{border:1px solid var(--glass-line); padding:6px 9px; text-align:left; vertical-align:top}
+  table.xd th{color:var(--ink)}
+  @media (max-width:640px){ table.xd, table.xd tbody, table.xd tr, table.xd td, table.xd th{display:block; width:auto} table.xd tr:first-child{display:none} table.xd tr{margin-bottom:10px} table.xd tr{border:1px solid var(--glass-line); border-radius:8px; padding:8px 10px} table.xd td{border:0; padding:2px 0} table.xd td:first-child{color:var(--ink)} table.xd td:nth-child(2){font-weight:700} }
   .leg i{display:inline-block; width:16px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle}
 </style>
 <!--kv-strip-head:standard--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
@@ -114,11 +120,14 @@
     <div class="panel stage">
       <canvas id="cv"></canvas>
       <div class="leg">
-        <span><i style="background:#000;border:1px solid #555"></i>shadow (event horizon)</span>
+        <span><i style="background:#000;border:1px solid #555"></i>shadow (edge ≈ 2.6 r_s, outside the horizon)</span>
         <span><i style="background:#ffe39a"></i>photon ring</span>
         <span><i style="background:#ff9a4d"></i>accretion disk</span>
         <span><i style="background:#7cc4ff"></i>lensed starfield</span>
       </div>
+      <p class="model-note"><b>Exact:</b> the numbers beside the picture, for a non-rotating black hole.
+        <b>Schematic:</b> the picture itself. Its sizes, lensing and disk are drawn to show the ideas, not computed by
+        tracing light rays. <a href="#exact-vs-drawn" id="exactLink">What is exact and what is drawn</a></p>
     </div>
     <div class="panel controls">
       <h2>Controls</h2>
@@ -141,7 +150,7 @@
         <div class="s"><span>Mass</span><span id="sM">10 M☉</span></div>
         <div class="s"><span>Schwarzschild radius r_s</span><span id="sRs">29.5 km</span></div>
         <div class="s"><span>Photon sphere (1.5 r_s)</span><span id="sPh">44.3 km</span></div>
-        <div class="s"><span>ISCO (3 r_s)</span><span id="sIs">88.5 km</span></div>
+        <div class="s"><span>ISCO (3 r_s)</span><span id="sIs">88.6 km</span></div>
         <div class="s"><span>Clock rate at r</span><span id="sTd">0.816×</span></div>
         <div class="s"><span>Redshift 1+z</span><span id="sZ">1.225</span></div>
       </div>
@@ -156,15 +165,16 @@
       A <strong>black hole</strong> sits in front of a field of distant stars. You cannot see the object itself —
       it emits no light — only its effects: a circular <strong>shadow</strong>, a brilliant <strong>photon
       ring</strong>, a swirling <strong>accretion disk</strong> of superheated gas, and the starlight behind it
-      smeared into arcs by the bending of space. (The image is a schematic, not a full ray-traced solution, but it
-      captures the real geometry.)
+      smeared into arcs by the bending of space. The picture is a schematic: it shows these features in the right
+      order and proportions to one another, but it is not a ray-traced image (see “What is exact and what is drawn”
+      below).
 
       <h3>The event horizon</h3>
       Pack enough mass into a small enough region and the escape velocity at its surface reaches the speed of
       light. The boundary from which nothing — not even light — can return is the <strong>event horizon</strong>, a
       sphere of radius given by the Schwarzschild formula:
-      <div class="eq">r_s = 2 G M / c²  ≈  2.95 km × (M / M☉)</div>
-      A black hole the mass of our Sun would be just ~3 km across; the supermassive one at the centre of our galaxy
+      <div class="eq">r_s = 2 G M / c²  ≈  2.953 km × (M / M☉)</div>
+      A black hole the mass of our Sun would have a horizon radius of about 3 km (about 6 km across); the supermassive one at the centre of our galaxy
       is millions of times heavier. Outside the horizon, light that strays close enough is forced into orbit at the
       <strong>photon sphere</strong> (1.5 r_s), and gas can only orbit stably down to the <strong>innermost stable
       circular orbit</strong> (3 r_s) before spiralling in.
@@ -181,6 +191,17 @@
       <div class="eq">dτ/dt = √(1 − r_s/r)&nbsp;&nbsp;&nbsp;&nbsp;1 + z = 1/√(1 − r_s/r)</div>
       Move the hovering clock inward and watch its rate fall toward zero at the horizon — to a faraway observer an
       infalling object appears to freeze and fade to red as its light is stretched (redshifted) without limit.
+
+      <h3 id="exact-vs-drawn">What is exact and what is drawn</h3>
+      <table class="xd">
+        <tr><th scope="col">On this page</th><th scope="col">Status</th><th scope="col">Details</th></tr>
+        <tr><td>Schwarzschild radius, photon sphere (1.5 r_s), ISCO (3 r_s)</td><td>Exact formulas</td><td>For a black hole that does not spin (Schwarzschild). r_s = 2GM/c² with GM☉ = 1.32712×10²⁰ m³/s², so r_s ≈ 2.953 km per solar mass. Real black holes spin (Kerr), and then the ISCO is smaller for gas orbiting the same way as the spin and larger for gas orbiting against it.</td></tr>
+        <tr><td>Clock rate and redshift 1 + z</td><td>Exact formulas</td><td>For a clock held at rest at radius r outside a non-rotating black hole, compared with a clock far away. An orbiting or falling clock ticks at a different rate.</td></tr>
+        <tr><td>Size of the black disk (shadow)</td><td>Schematic</td><td>Its drawn radius grows with the logarithm of the mass so every mass fits on screen; really it grows in proportion to the mass. Its edge stands for the true shadow edge at (3√3/2) r_s ≈ 2.6 r_s, which is larger than the horizon itself.</td></tr>
+        <tr><td>Orbit markers</td><td>Schematic</td><td>The horizon, photon sphere and ISCO circles are drawn at their radii on the same scale as the shadow, as if light travelled straight. Real light bends, so where they would appear differs.</td></tr>
+        <tr><td>Lensed starfield</td><td>Approximate model</td><td>Each pixel is moved by the point-mass lens equation β = θ − θ_E²/θ, a weak-field formula that is accurate far from the black hole and not close to the shadow. The Einstein radius (1.28 × the drawn shadow) is chosen for display; really it depends on the distances to the black hole and the stars. Extra images close to the shadow are not computed, and the brightening near the ring is an illustration.</td></tr>
+        <tr><td>Accretion disk, its bright left side, the arcs above and below the shadow, the moving streaks</td><td>Illustration</td><td>Drawn to show what lensing and Doppler beaming do (the far side of the disk appears above and below the shadow; gas moving toward you looks brighter). The inner edge is drawn near the ISCO, not at it, and nothing here is computed from the disk’s physics.</td></tr>
+      </table>
 
       <h3>Things to try</h3>
       Increase the <strong>mass</strong> and watch the shadow and lensing ring grow. Slide the
@@ -359,9 +380,9 @@ function ring(rPx,label){
 let last=0;
 function loop(ts){ const dt=Math.min(0.05,(ts-last)/1000||0.016)*(window.SLOWMO||1); last=ts; tAnim+=dt; draw(); requestAnimationFrame(loop); }
 
-function fmtRs(km){ return km<1e6 ? km.toLocaleString(undefined,{maximumFractionDigits:0})+' km' : (km/1.496e8).toFixed(2)+' AU'; }
+function fmtRs(km){ return km<1e6 ? km.toLocaleString(undefined,{maximumSignificantDigits:3})+' km' : (km/1.495978707e8).toLocaleString(undefined,{maximumSignificantDigits:3})+' AU'; }
 function updateStats(){
-  const M=massM(), rs=2.95*M; // km
+  const M=massM(), rs=2.95325*M; // km: r_s = 2GM/c², GM☉ = 1.32712440e20 m³/s², c = 299 792 458 m/s
   document.getElementById('mV').textContent = M<1000? M.toFixed(0)+' M☉' : M.toExponential(1)+' M☉';
   document.getElementById('sM').textContent = M<1000? M.toFixed(0)+' M☉' : M.toExponential(1)+' M☉';
   document.getElementById('sRs').textContent=fmtRs(rs);
@@ -375,6 +396,9 @@ function updateStats(){
     ? `Right at the horizon (${st.r.toFixed(2)} r_s) the clock nearly freezes and its light is redshifted toward infinity.`
     : `A clock hovering at ${st.r.toFixed(2)} r_s ticks at ${(rate*100).toFixed(0)}% of a distant clock's rate.`;
 }
+
+// "What is exact and what is drawn": open the explainer, then go to the table
+document.getElementById('exactLink').addEventListener('click',()=>{ const d=document.querySelector('details.explainer'); if(d) d.open=true; });
 
 // mass control: slider is log10(M), number is M
 (function(){

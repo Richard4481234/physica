@@ -143,8 +143,10 @@
       <h3>Energy is still conserved</h3>
       With no damping, the total mechanical energy — kinetic plus gravitational potential — stays
       <strong>constant</strong> the whole time; the motion just shuffles it endlessly between the two arms. The
-      "Energy" readout barely budges, confirming the simulation is faithful (it uses a 4th-order Runge–Kutta
-      integrator). Add a little <strong>damping</strong> and the energy bleeds away, the chaos calms, and the
+      "Energy" readout barely budges because the simulation uses an accurate 4th-order Runge–Kutta integrator
+      with small steps. That is a check, not a guarantee: a steady energy shows the numerical error is small, but in
+      a chaotic system even a tiny error grows, so after some seconds the drawn path is no longer the exact path
+      for those starting angles. The overall behaviour (and the way two nearby starts drift apart) stays right. Add a little <strong>damping</strong> and the energy bleeds away, the chaos calms, and the
       pendulum eventually settles straight down.
 
       <h3>Things to try</h3>
