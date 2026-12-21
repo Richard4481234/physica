@@ -82,9 +82,12 @@
 <!--kv-strip-head:standard--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed";document.addEventListener("focusin",function(v){var a=v.target,u=a&&a.closest&&a.closest(".kv-strip ul");if(!u)return;var r=a.getBoundingClientRect(),q=u.getBoundingClientRect();if(r.left<q.left)u.scrollLeft-=q.left-r.left+4;else if(r.right>q.right)u.scrollLeft+=r.right-q.right+4})})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
 <style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}.kv-strip-mag{display:block;width:18px;height:18px}@media(max-width:740px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}.kv-strip li a.kv-strip-search{padding:11px 2px 8px 8px;margin-left:-8px}.kv-strip .kv-strip-search .kv-s{display:inline-flex}.kv-strip a.kv-strip-search:focus-visible{outline-offset:-3px}}@media(max-width:440px){.kv-strip ul{gap:8px}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) body{padding-bottom:92px}</style><!--/kv-strip-head-->
+<script src="experiment-motion.js"></script>
+<link rel="stylesheet" href="experiment.css">
 </head>
-<body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/" aria-current="page">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip-->
+<body class="kv-experiment">
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/" aria-current="page">Physica</a></li><li><a href="https://calculo.knovay.com/">Calculo</a></li><li><a href="https://knovay.com/linear-algebra/">Linearia</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a class="kv-strip-search" href="https://knovay.com/explore/" aria-label="Search all labs"><span class="kv-l">Search all labs</span><span class="kv-s"><svg class="kv-strip-mag" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.8 12.8 17.5 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></li></ul></div></nav><!--/kv-strip--><script defer src="study-entry.js" data-study="physica/double-pendulum"></script>
+
   <nav class="nav"><a class="brand" href="index.html"><span class="mark">P</span> Physica</a>
     <div class="links"><a href="mechanics.html">← Mechanical</a><a href="index.html">All fields</a></div></nav>
   <header class="head">
@@ -223,7 +226,6 @@ function draw(){
   ctx.fillStyle='rgba(150,180,210,.8)'; ctx.beginPath();ctx.arc(px0,py0,5,0,7);ctx.fill();
   drawArm(px0,py0,p.x1,p.y1,p.x2,p.y2,'rgba(200,215,245,.9)','#7cc4ff',st.m1,st.m2,false);
   updateStats(p);
-  requestAnimationFrame(()=>{});
 }
 function drawArm(ox,oy,x1,y1,x2,y2,rodCol,bobCol,m1,m2,faint){
   ctx.strokeStyle=rodCol; ctx.lineWidth=faint?2:3.4; ctx.lineCap='round';
@@ -254,7 +256,7 @@ function updateStats(p){
 }
 
 let last=0;
-function loop(ts){ const dt=Math.min(0.03,(ts-last)/1000||0.016)*(window.SLOWMO||1); last=ts; step(dt); draw(); requestAnimationFrame(loop); }
+function loop(ts){ const dt=Math.min(0.03,(ts-last)/1000||0.016)*(window.SLOWMO||1); last=ts; step(dt); draw(); PhysicaMotion.frame(loop); }
 
 function bind(sl,nu,key,labId,fmt,re){const s=document.getElementById(sl),n=document.getElementById(nu),lab=document.getElementById(labId);
   function set(x){x=Math.max(parseFloat(s.min),Math.min(parseFloat(s.max),x));if(isNaN(x))return;st[key]=x;s.value=x;n.value=x;lab.textContent=fmt(x); if(re)reset();}
@@ -271,88 +273,14 @@ document.getElementById('play').addEventListener('click',()=>{const b=document.g
   if(playing){playing=false;b.textContent='Release ▶';} else {playing=true;b.textContent='Pause ⏸';}});
 document.getElementById('reset').addEventListener('click',reset);
 window.addEventListener('resize',fit);
-fit(); reset(); requestAnimationFrame(loop);
+fit(); reset(); PhysicaMotion.frame(loop);
 </script>
 <script>
 (function(){const speeds=[1,0.5,0.25,0.1];let i=0;window.SLOWMO=1;const b=document.createElement('button');b.textContent='⏱ Speed 1×';
 Object.assign(b.style,{position:'fixed',left:'18px',bottom:'18px',zIndex:9999,background:'rgba(24,38,62,0.85)',color:'#eef4fb',border:'1px solid rgba(140,180,220,0.4)',font:'500 13px Inter,sans-serif',padding:'9px 14px',borderRadius:'10px',cursor:'pointer',backdropFilter:'blur(8px)'});
-b.addEventListener('click',()=>{i=(i+1)%speeds.length;window.SLOWMO=speeds[i];b.textContent='⏱ Speed '+(speeds[i]===1?'1×':speeds[i]+'×');});document.body.appendChild(b);})();
+b.addEventListener('click',()=>{i=(i+1)%speeds.length;window.SLOWMO=speeds[i];b.textContent='⏱ Speed '+(speeds[i]===1?'1×':speeds[i]+'×');});b.className='experiment-speed';b.setAttribute('title','Change animation speed');document.body.appendChild(b);})();
 </script>
-<script>/* Physica motion & performance: prefers-reduced-motion + pause when tab hidden */
-(function(){
-  if(window.__physicaMP)return; window.__physicaMP=1;
-  var raf=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):function(c){return setTimeout(function(){c(Date.now());},16);};
-  var frames=0, paused=!!document.hidden, rmHold=false, q=[], playBtn=null;
-  try{var mq=window.matchMedia('(prefers-reduced-motion: reduce)'); rmHold=!!(mq&&mq.matches);}catch(e){}
-  window.requestAnimationFrame=function(cb){
-    if(frames>1&&(paused||rmHold)){ if(rmHold&&!paused)ensurePlay(); q.push(cb); return -1; }
-    frames++; return raf(cb);
-  };
-  function flush(){ var a=q; q=[]; for(var i=0;i<a.length;i++) raf(a[i]); }
-  document.addEventListener('visibilitychange',function(){ var h=!!document.hidden; if(h===paused)return; paused=h; if(!paused&&!rmHold)flush(); });
-  function ensurePlay(){
-    if(playBtn||!document.body)return;
-    playBtn=document.createElement('button');
-    playBtn.textContent='\u25B6 Play animation';
-    playBtn.setAttribute('aria-label','Play animation \u2014 motion is reduced by your system settings');
-    playBtn.style.cssText='position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:99999;background:rgba(20,26,46,.92);color:#eef1fb;border:1px solid rgba(150,170,230,.55);font:500 13px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:10px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -12px rgba(0,0,0,.8)';
-    playBtn.addEventListener('click',function(){ rmHold=false; if(playBtn){playBtn.remove(); playBtn=null;} if(!paused)flush(); });
-    document.body.appendChild(playBtn);
-  }
-  try{ var s=document.createElement('style'); s.textContent='@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}'; (document.head||document.documentElement).appendChild(s); }catch(e){}
-})();
-</script>
-<script>/* Physica favorites & private notes (localStorage, per-browser) */
-(function(){
-  if(window.__physicaFN)return; window.__physicaFN=1;
-  var KF='physica.favorites', KN='physica.notes';
-  var id=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  function load(k,d){ try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;} }
-  function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
-  function favs(){ return load(KF,[]); }
-  function isFav(){ return favs().indexOf(id)>-1; }
-  function toggleFav(){ var f=favs(),i=f.indexOf(id); if(i>-1)f.splice(i,1); else f.push(id); save(KF,f); paintFav(); }
-  function notesAll(){ return load(KN,{}); }
-  function getNote(){ return notesAll()[id]||''; }
-  function setNote(t){ var n=notesAll(); if(t)n[id]=t; else delete n[id]; save(KN,n); }
-  var title=(document.title||id).split(/\s+·\s+/)[0].trim();
-  function E(tag,css,htmlv){ var e=document.createElement(tag); if(css)e.style.cssText=css; if(htmlv!=null)e.innerHTML=htmlv; return e; }
-
-  var BTN='display:flex;align-items:center;gap:7px;background:rgba(18,22,40,.86);color:#eef1fb;border:1px solid rgba(150,170,230,.35);font:500 13px Inter,system-ui,sans-serif;padding:9px 13px;border-radius:10px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.85)';
-  var wrap=E('div','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;gap:8px');
-  var favBtn=E('button',BTN), noteBtn=E('button',BTN);
-  favBtn.setAttribute('aria-label','Save this experiment as a favorite');
-  noteBtn.setAttribute('aria-label','Open your private notes for this experiment');
-  function paintFav(){ var on=isFav(); favBtn.innerHTML=(on?'★':'☆')+' <span>'+(on?'Favorited':'Favorite')+'</span>';
-    favBtn.style.borderColor=on?'rgba(255,210,122,.7)':'rgba(150,170,230,.35)'; favBtn.style.color=on?'#ffd27a':'#eef1fb'; }
-  function paintNote(){ var has=!!getNote(); noteBtn.innerHTML='✎ <span>Notes</span>'+(has?' <b style="color:#7cc4ff">•</b>':''); }
-  favBtn.addEventListener('click',toggleFav);
-  wrap.appendChild(favBtn); wrap.appendChild(noteBtn);
-
-  var panel=E('div','position:fixed;top:0;right:0;height:100%;width:min(390px,92vw);z-index:10000;transform:translateX(106%);transition:transform .28s ease;background:rgba(12,16,28,.98);border-left:1px solid rgba(150,170,230,.25);box-shadow:-24px 0 70px -34px rgba(0,0,0,.95);display:flex;flex-direction:column');
-  var head=E('div','padding:22px 22px 14px;border-bottom:1px solid rgba(150,170,230,.16)');
-  head.appendChild(E('div','font-family:Fraunces,Georgia,serif;font-size:20px;color:#eef1fb;margin-bottom:5px','Your notes'));
-  head.appendChild(E('div','font-size:12.5px;color:#9aa6cc;line-height:1.55','<b style="color:#cfd6ee;font-weight:600">'+title.replace(/</g,'&lt;')+'</b><br>Private to this browser · saved automatically'));
-  var ta=E('textarea','flex:1;border:0;outline:none;resize:none;background:transparent;color:#eef1fb;font:14.5px/1.7 Inter,system-ui,sans-serif;padding:18px 22px');
-  ta.setAttribute('placeholder','Jot anything — observations, formulas to remember, questions to revisit…');
-  var foot=E('div','padding:12px 22px 18px;border-top:1px solid rgba(150,170,230,.16);display:flex;justify-content:space-between;align-items:center');
-  var stat=E('span','font-size:11.5px;color:#6b76a0;font-family:JetBrains Mono,monospace','');
-  var closeB=E('button','background:rgba(124,196,255,.14);color:#dcebff;border:1px solid rgba(124,196,255,.4);font:500 13px Inter,system-ui,sans-serif;padding:8px 15px;border-radius:9px;cursor:pointer','Close');
-  foot.appendChild(stat); foot.appendChild(closeB);
-  panel.appendChild(head); panel.appendChild(ta); panel.appendChild(foot);
-  var open=false, tmr=null;
-  function openP(){ ta.value=getNote(); stat.textContent=getNote()?'saved':''; open=true; panel.style.transform='none'; setTimeout(function(){ta.focus();},260); }
-  function closeP(){ open=false; panel.style.transform='translateX(106%)'; }
-  noteBtn.addEventListener('click',function(){ open?closeP():openP(); });
-  closeB.addEventListener('click',closeP);
-  ta.addEventListener('input',function(){ stat.textContent='saving…'; clearTimeout(tmr); tmr=setTimeout(function(){ setNote(ta.value.trim()); stat.textContent='saved'; paintNote(); },300); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open)closeP(); });
-
-  function mount(){ if(!document.body)return; document.body.appendChild(wrap); document.body.appendChild(panel); paintFav(); paintNote(); }
-  window.addEventListener('physica:change',function(){ paintFav(); paintNote(); if(open&&document.activeElement!==ta){ ta.value=getNote(); stat.textContent=getNote()?'saved':''; } });
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
-})();
-</script>
+<script defer src="experiment-notes.js"></script>
 <script type="module" src="physica-app.js"></script>
 </body>
 </html>

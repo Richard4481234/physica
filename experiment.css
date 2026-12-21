@@ -1,0 +1,87 @@
+/* Shared Physica shell. The experiment itself retains its own physical colour key. */
+body.kv-experiment {
+  --exp-paper:#fff; --exp-ink:#16273e; --exp-secondary:#425774; --exp-muted:#536884;
+  --exp-action:#5941a7; --exp-tint:#efeafd; --exp-line:#d7dfea; --exp-bg:#f3f6fb;
+  --ink:var(--exp-ink); --muted:var(--exp-secondary); --faint:var(--exp-muted);
+  --glass:var(--exp-paper); --glass-line:var(--exp-line); --r:14px;
+  font-family:Inter,"Segoe UI",sans-serif; color:var(--exp-ink); background:var(--exp-bg) !important;
+  margin:0; padding-bottom:30px;
+}
+html[data-dark] body.kv-experiment {
+  color-scheme:dark;
+  --exp-paper:#162439; --exp-ink:#edf2fb; --exp-secondary:#c5d1e6; --exp-muted:#a9b9d1;
+  --exp-action:#c6b8ff; --exp-tint:#302b55; --exp-line:#384b65; --exp-bg:#0e1624;
+}
+.kv-experiment header:has(h1), .kv-experiment .wrap, .kv-experiment .experiment-tools {
+  box-sizing:border-box; width:100%; max-width:1180px; margin:0 auto; padding-inline:28px;
+}
+.kv-experiment header:has(h1) { display:block; padding-block:22px 0; text-align:left; }
+.kv-experiment header:has(h1) .back { color:var(--exp-secondary); margin-bottom:10px; }
+.kv-experiment header:has(h1) .kicker {
+  font:700 12px/1.4 Inter,"Segoe UI",sans-serif; letter-spacing:.13em; text-transform:uppercase; color:var(--exp-action);
+}
+.kv-experiment header h1 { color:var(--exp-ink); font:600 clamp(28px,3vw,38px)/1.14 Fraunces,Georgia,serif; letter-spacing:-.025em; margin:5px 0 0; overflow-wrap:anywhere; }
+.kv-experiment header:has(h1) :is(.sub,p),.kv-experiment .intro {
+  max-width:830px; margin:9px 0 0; text-align:left; color:var(--exp-secondary); font:400 15px/1.55 Inter,"Segoe UI",sans-serif;
+}
+.kv-experiment .intro { margin-inline:auto; max-width:1180px; }
+.kv-experiment .wrap { display:grid; grid-template-columns:minmax(0,1fr) 326px; gap:20px; padding-block:16px 48px; align-items:start; }
+.kv-experiment .wrap > * { min-width:0; }
+.kv-experiment .wrap > :is(.stage,main) { grid-column:1; grid-row:1; }
+.kv-experiment .wrap > :is(aside,.controls) { grid-column:2; grid-row:1; }
+.kv-experiment :is(.wrap > .panel,.card) { border:1px solid var(--exp-line); border-radius:14px; background:var(--exp-paper); box-shadow:0 9px 25px -21px #11274360; }
+.kv-experiment .wrap > :is(aside,.controls) { padding:20px; }
+.kv-experiment .wrap > .stage { padding:12px; }
+.kv-experiment .wrap canvas { max-width:100%; display:block; border-radius:9px; }
+.kv-experiment .ctrlrow { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+.kv-experiment input[type=range] { min-width:0; max-width:100%; margin-inline:0; }
+.kv-experiment :is(.ctrl,.ctl,.row) { min-width:0; }
+.kv-experiment :is(.panel,.wrap,.card) :is(.btn,.act,.seg button,.gtg,.gtg-all,.pill) { min-height:36px; border-radius:9px; font-weight:600; }
+.kv-experiment :is(.panel,.wrap,.card) .seg button { color:var(--exp-secondary); border:1px solid var(--exp-line); background:var(--exp-paper); }
+.kv-experiment :is(.panel,.wrap,.card) .seg button.on { color:var(--exp-action); background:var(--exp-tint); border-color:var(--exp-action); }
+.kv-experiment :is(.btn.play,.act.play,.experiment-resume) { background:#5841a5; color:white; border:1px solid #5841a5; box-shadow:none; }
+.kv-experiment .experiment-resume { flex:1; border-radius:9px; cursor:pointer; min-height:38px; padding:8px 14px; font:600 14px/1.3 Inter,"Segoe UI",sans-serif; }
+.kv-experiment header .experiment-resume { margin-top:10px; }
+.kv-experiment :is(button,input,summary,a,textarea):focus-visible { outline:3px solid var(--exp-action) !important; outline-offset:3px; }
+.kv-experiment .experiment-tools { position:static !important; display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+.kv-experiment .experiment-tools button, .kv-experiment .experiment-speed {
+  position:static !important; display:inline-flex; justify-content:center; align-items:center; gap:5px !important;
+  min-height:36px; padding:7px 12px !important; color:var(--exp-secondary) !important;
+  background:var(--exp-paper) !important; border:1px solid var(--exp-line) !important; box-shadow:none !important;
+  font:600 13px/1.25 Inter,"Segoe UI",sans-serif !important; border-radius:9px !important;
+}
+.kv-experiment .experiment-tools button[aria-pressed=true], .kv-experiment .experiment-tools button:hover { color:var(--exp-action) !important; border-color:var(--exp-action) !important; background:var(--exp-tint) !important; }
+.kv-experiment #experiment-notes { background:var(--exp-paper) !important; border-color:var(--exp-line) !important; }
+.kv-experiment #experiment-notes :is(div,textarea,button,span,b) { color:var(--exp-ink) !important; border-color:var(--exp-line) !important; }
+.kv-experiment #experiment-notes textarea { outline-offset:-4px !important; }
+.kv-experiment [hidden] { display:none !important; }
+@media(max-width:920px) {
+  .kv-experiment header:has(h1), .kv-experiment .wrap, .kv-experiment .experiment-tools,.kv-experiment .intro { padding-inline:16px; }
+  .kv-experiment .wrap { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .kv-experiment .wrap > :is(aside,.controls) { grid-column:1; grid-row:auto; }
+  .kv-experiment .wrap > .stage { padding:8px; }
+  .kv-experiment .wrap > :is(aside,.controls) { padding:16px; }
+  .kv-experiment input[type=number] { font-size:16px; }
+}
+@media(max-width:530px) {
+  .kv-experiment header:has(h1) { padding-top:16px; }
+  .kv-experiment .experiment-tools { gap:6px !important; }
+  .kv-experiment .experiment-tools button { padding:8px 9px !important; font-size:12.5px !important; min-height:40px; }
+  .kv-experiment .ctrlrow { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding-inline:14px; }
+  .kv-experiment .ctrlrow input[type=range] { grid-row:2; grid-column:1/-1; width:100%; }
+  .kv-experiment .wrap > :is(aside,.controls) :is(.btn,.act,.seg button) { min-height:40px; }
+}
+@media(max-width:356px){ .kv-experiment .experiment-tools button { padding-inline:6px !important; } }
+@media(prefers-reduced-motion:reduce) {
+  .kv-experiment *, .kv-experiment *::before, .kv-experiment *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+.kv-experiment .experiment-tools .experiment-resume { flex:none; background:#5941a7 !important; color:white !important; border-color:#5941a7 !important; }
+@media(max-width:540px){
+  .kv-experiment .experiment-tools:has(.experiment-resume) { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Secondary plots draw light labels on a transparent bitmap. Keep their backing on theme changes. */
+.kv-experiment canvas:is(#graph,#spec,#hist) { background:#0c172b; }
+.kv-experiment .bands { display:flex; flex-wrap:wrap; gap:6px; }
+.kv-experiment .bands button { min-height:40px; border:1px solid var(--exp-line); border-radius:9px; color:var(--exp-secondary); background:var(--exp-paper); }
+.kv-experiment .bands button.on { border-color:var(--exp-action); background:var(--exp-tint); color:var(--exp-action); }
