@@ -53,7 +53,7 @@ const firebaseReady = Promise.all([import(SDK + 'firebase-app.js'), import(SDK +
       str=str.replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)([^)]*)\)/g,function(m,r,g,b,rest){ r=+r;g=+g;b=+b; var L=lum(r,g,b),s=Math.max(r,g,b)-Math.min(r,g,b),pre=/^rgba/i.test(m)?'rgba(':'rgb('; if(L<62)return pre+'255,255,255'+rest+')'; if(L>206&&s<44)return pre+'27,36,48'+rest+')'; if(L>172&&s<64)return pre+'90,100,114'+rest+')'; return m; });
       return str;
     }
-    function skip(sel){ return sel && /pxa|kv-|#kv|\.kv/.test(sel); }
+    function skip(sel){ return sel && /pxa|kv-|#kv|\.kv|data-aw/.test(sel); }
     /* Text contrast (Knovay 2.0, M1.5): the palette above keeps each sim's hues, but several mid-tone text colours
        stayed too light on the light surfaces (#e2e7ea is the darkest of them). Any *text* colour (a `color`
        declaration, or a custom property used by one) that is a mid-tone is darkened, keeping its hue, until it
